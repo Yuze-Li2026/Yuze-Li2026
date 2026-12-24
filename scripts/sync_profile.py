@@ -151,7 +151,7 @@ def generate_readme(cfg: dict) -> str:
 
     lines += [
         "",
-        f"About, awards, and contact: [{portal.replace('https://', '').rstrip('/')}]({portal})",
+        f"[{portal.replace('https://', '').rstrip('/')}]({portal})",
         "",
     ]
     return "\n".join(lines)
