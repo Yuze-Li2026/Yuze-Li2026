@@ -1,8 +1,9 @@
 {
   "owner": "Yuze-Li2026",
   "displayName": "Yuze Li",
-  "affiliationEn": "School of Software, Nanchang University · B.Eng. in Software Engineering",
-  "affiliationZh": "南昌大学 · 软件学院 · 软件工程专业（本科）",
+  "nameZh": "李煜泽",
+  "affiliationEn": "B.Eng. in Software Engineering, School of Software, Nanchang University",
+  "affiliationZh": "南昌大学 · 软件学院 · 软件工程（本科）",
   "portalUrl": "https://yuze-li2026.github.io/",
   "contacts": {
     "emailPrimary": "frederigjwilkinsegv104@gmail.com",
@@ -10,48 +11,45 @@
     "wechat": "li13879575708",
     "qq": "2156219087"
   },
-  "headlineEn": "Yuze Li · Open-Source CS & Machine Learning Curriculum",
-  "subtitleEn": "Primary-source-grounded study notes, interactive knowledge graphs, and pure-NumPy implementations — from MIT foundational mathematics to modern Transformers and Micro-GPT.",
-  "subtitleZh": "南昌大学软件学院软件工程本科生 · 立足一手经典教材与论文的开源 CS 与机器学习自学体系，全部配备零安装在线交互站点与自动化 CI 校验。",
   "repositories": [
     {
-      "stage": "01 · Mathematics",
+      "stage": "01 · Discrete Math",
       "name": "discrete-mathematics",
       "symbol": "∀",
       "shortTitle": "MIT 6.042J",
       "subTitle": "Discrete Math",
       "metric": "25 Lectures · 77 Ex.",
       "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/",
-      "liveLabel": "Open Online Reader",
+      "liveLabel": "Reader",
       "ciWorkflow": "ci.yml",
       "accent": "#1b3b6f",
-      "coverage": "25 self-contained Chinese lectures for MIT 6.042J (Fall 2010) covering Proofs & Number Theory, Graph Theory, Recurrences & Counting, and Discrete Probability, with 77 solved exercises, 22 Mermaid diagrams, cheatsheet, glossary, and Python math verifiers."
+      "coverage": "25 self-contained Chinese lectures for MIT 6.042J (Fall 2010) covering proofs, number theory, graph theory, recurrences, counting, and discrete probability, with 77 solved exercises, cheatsheet, and Python verifiers."
     },
     {
-      "stage": "02 · Mathematics",
+      "stage": "02 · Linear Algebra",
       "name": "linear-algebra-map",
       "symbol": "λ",
       "shortTitle": "MIT 18.06",
       "subTitle": "Linear Algebra",
       "metric": "30 Concepts · 66 Edges",
       "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/",
-      "liveLabel": "Explore Interactive DAG",
+      "liveLabel": "DAG",
       "ciWorkflow": "ci.yml",
       "accent": "#1b3b6f",
-      "coverage": "Gilbert Strang's MIT 18.06 structured as an interactive 30-concept prerequisite DAG (66 verified dependency edges, 11 depth layers) with 5 study tracks, KaTeX derivations, worked examples, Obsidian vault support, and 35 MIT OCW video anchors."
+      "coverage": "30 structured study notes for Gilbert Strang's MIT 18.06 organized as a verified 66-edge prerequisite DAG with interactive graph exploration, KaTeX derivations, Obsidian support, and 35 OCW video anchors."
     },
     {
-      "stage": "03 · Algorithms & DS",
+      "stage": "03 · Algorithms",
       "name": "algorithm-atlas",
       "symbol": "Ω",
       "shortTitle": "DivCon",
       "subTitle": "Algorithms & DS",
       "metric": "12 Branches · 135 Topics",
       "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/",
-      "liveLabel": "Launch Web PWA",
+      "liveLabel": "Web App",
       "ciWorkflow": "ci.yml",
       "accent": "#0f766e",
-      "coverage": "Offline-first interactive Data Structures & Algorithms atlas spanning 12 branches and 135 topics (DP, Graphs, Segment Tree/DSU, KMP/SAM, Geometry, Number Theory, Game Theory) with Markdown notes, 235 classic problems, spaced repetition, and Android/Windows apps."
+      "coverage": "Offline-capable knowledge graph covering 12 branches and 135 data structures and algorithms topics with Markdown note templates, 235 practice problems, spaced repetition, and Web/Android/Windows builds."
     },
     {
       "stage": "04 · Statistical ML",
@@ -61,37 +59,33 @@
       "subTitle": "Statistical ML",
       "metric": "19 Models · 59 Plots",
       "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/",
-      "liveLabel": "Browse 59-Plot Atlas",
+      "liveLabel": "Atlas",
       "ciWorkflow": "ci.yml",
       "accent": "#0f766e",
-      "coverage": "From-scratch pure-NumPy implementations of 19 classic models from Li Hang's textbook (Perceptron, kNN/KD-Tree, CART, SVM-SMO, AdaBoost, EM, HMM, CRF, SVD, PCA, LSA/pLSA, MCMC, LDA, PageRank) with KaTeX derivations, 59 real Matplotlib plots, and strict zero-warning tests."
+      "coverage": "From-scratch NumPy implementations of 19 models from Li Hang's Statistical Learning Method (Perceptron, kNN, CART, SVM-SMO, EM, HMM, CRF, SVD, PCA, MCMC, LDA, PageRank) with 59 plots and regression tests."
     },
     {
-      "stage": "05 · Modern ML & LLM",
+      "stage": "05 · ML & LLM",
       "name": "machine-learning-dojo",
       "symbol": "∂",
       "shortTitle": "ML Dojo",
       "subTitle": "ML → Micro-GPT",
       "metric": "15 Units · Pyodide",
       "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
-      "liveLabel": "Open Pyodide Studio",
+      "liveLabel": "Live",
       "ciWorkflow": "ci.yml",
-      "accent": "#9a3412",
-      "coverage": "Flagship interactive workbench spanning 6 stages and 15 pure-NumPy units—from Linear Regression and Kernel SVM to Reverse-Mode Autograd, CNNs, Pre-LN Transformers, Calibration/SHAP, and Micro-GPT—grounded in 39 verified classic papers, 6 SHA-256 public datasets, live ECharts traces, and in-browser Pyodide WASM execution."
+      "accent": "#1b3b6f",
+      "coverage": "15 pure-NumPy units from linear regression and kernel SVM to autograd, CNNs, Pre-LN Transformers, and Micro-GPT, paired with 39 primary sources, 6 public datasets, and in-browser Pyodide execution."
     }
-  ],
-  "plannedTracks": [
-    "Probability, Statistics & Information Theory",
-    "Computer Systems & Numerical Computing",
-    "Reinforcement Learning & LLM Post-Training"
   ],
   "honors": [
     {
-      "date": "2026-11",
-      "titleEn": "Excellence Award — CAET \"AI + Education\" Innovative Application Skills Competition (Team Lead)",
-      "titleZh": "中国教育技术协会（CAET）“AI+教育”创新应用技能大赛 · 优秀奖（团队负责人）",
-      "detailEn": "Collegiate AI Innovation & Entrepreneurship Track (AI Agent) · Project: \"AI Infra Lab — An AI-Collaborative Open-Source Engineering Learning & Practice Platform\" (Independent Student Team, Nanchang University) · Issued by China Association for Educational Technology (CAET).",
-      "detailZh": "大学生 AI 创新创业组 · 大学生 OPC 创新创业 AI Agent 赛道 · 获奖作品：《AI Infra Lab——AI 协同构建的开源工程学习与实践平台》（无指导教师独立团队，南昌大学）· 颁发单位：中国教育技术协会（CAET）。"
+      "date": "2026.11",
+      "titleEn": "Excellence Award, CAET \"AI + Education\" Innovative Application Skills Competition",
+      "titleZh": "中国教育技术协会（CAET）“AI+教育”创新应用技能大赛 · 优秀奖",
+      "detailEn": "Team Lead · Project: AI Infra Lab (AI-Collaborative Open-Source Engineering Learning Platform), Collegiate AI Innovation Track",
+      "detailZh": "团队负责人 · 作品《AI Infra Lab——AI 协同构建的开源工程学习与实践平台》（大学生 AI 创新创业组 AI Agent 赛道）",
+      "certificate": "./assets/cert-caet-2026.jpg"
     }
   ]
 }
