@@ -1,99 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" width="1120" height="390">
-<rect x="1" y="1" width="1118" height="388" rx="10" fill="#fcfbf9" stroke="#e4ded3" stroke-width="1.5"/>
-<rect x="1" y="1" width="1118" height="56" rx="10" fill="#ffffff"/>
-<rect x="1" y="45" width="1118" height="12" fill="#ffffff"/>
-<line x1="1" y1="57" x2="1119" y2="57" stroke="#e4ded3" stroke-width="1.2"/>
-<rect x="24" y="15" width="26" height="26" rx="5" fill="#1b3b6f"/>
-<text x="37" y="33.5" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-weight="700" font-size="15.5" fill="#ffffff">Σ</text>
-<text x="60" y="29" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="15.5" fill="#1c1917">Yuze-Li2026 · Open-Source CS &amp; AI Self-Study Curriculum</text>
-<text x="60" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78716c">Primary-Source Notes, Knowledge Graphs &amp; Pure-NumPy From-Scratch Implementations</text>
-<rect x="1004.3" y="18" width="91.7" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
-<text x="1050.1" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#0f766e">OPEN SOURCE</text>
-<rect x="844.3" y="18" width="152.0" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
-<text x="920.3" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#9a3412">MIT MATH → MICRO-GPT</text>
-<rect x="724.5" y="18" width="111.8" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
-<text x="780.4" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#1b3b6f">5 REPOSITORIES</text>
-<path d="M274,142 C292,142 288,188 304,188" fill="none" stroke="#cfc7b8" stroke-width="1.8"/>
-<path d="M274,288 C292,288 288,240 304,240" fill="none" stroke="#cfc7b8" stroke-width="1.8"/>
-<polygon points="308,188 300,184 300,192" fill="#cfc7b8"/>
-<polygon points="308,240 300,236 300,244" fill="#cfc7b8"/>
-<line x1="548" y1="214" x2="578" y2="214" stroke="#cfc7b8" stroke-width="1.8"/>
-<polygon points="582,214 575,210 575,218" fill="#cfc7b8"/>
-<line x1="822" y1="214" x2="852" y2="214" stroke="#cfc7b8" stroke-width="1.8"/>
-<polygon points="856,214 849,210 849,218" fill="#cfc7b8"/>
-<rect x="24" y="78" width="250" height="128" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.3"/>
-<rect x="24" y="78" width="250" height="3.5" rx="2" fill="#1b3b6f"/>
-<text x="37" y="98" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#1b3b6f" letter-spacing="0.5">STAGE I-A · MATH</text>
-<text x="37" y="115" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="13" fill="#1c1917">discrete-mathematics</text>
-<text x="37" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="11" fill="#57534e">MIT 6.042J 离散数学</text>
-<line x1="37" y1="138" x2="261" y2="138" stroke="#e4ded3" stroke-width="1"/>
-<circle cx="41" cy="151.5" r="2" fill="#1b3b6f"/>
-<text x="49" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">25 Lectures · Proofs &amp; RSA</text>
-<circle cx="41" cy="170.5" r="2" fill="#1b3b6f"/>
-<text x="49" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Graph Theory &amp; Probability</text>
-<circle cx="41" cy="189.5" r="2" fill="#1b3b6f"/>
-<text x="49" y="193" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Cheatsheet + Python Verifier</text>
-<rect x="24" y="224" width="250" height="128" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.3"/>
-<rect x="24" y="224" width="250" height="3.5" rx="2" fill="#1b3b6f"/>
-<text x="37" y="244" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#1b3b6f" letter-spacing="0.5">STAGE I-B · MATH</text>
-<text x="37" y="261" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="13" fill="#1c1917">linear-algebra-map</text>
-<text x="37" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="11" fill="#57534e">MIT 18.06 线性代数图谱</text>
-<line x1="37" y1="284" x2="261" y2="284" stroke="#e4ded3" stroke-width="1"/>
-<circle cx="41" cy="297.5" r="2" fill="#1b3b6f"/>
-<text x="49" y="301" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">30 Gilbert Strang Concept Notes</text>
-<circle cx="41" cy="316.5" r="2" fill="#1b3b6f"/>
-<text x="49" y="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">66-Edge Obsidian Prerequisite DAG</text>
-<circle cx="41" cy="335.5" r="2" fill="#1b3b6f"/>
-<text x="49" y="339" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">SVD, Spectral Theorem &amp; OCW Index</text>
-<rect x="308" y="124" width="240" height="180" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.3"/>
-<rect x="308" y="124" width="240" height="3.5" rx="2" fill="#0f766e"/>
-<text x="321" y="144" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#0f766e" letter-spacing="0.5">STAGE II · ALGORITHMS</text>
-<text x="321" y="161" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="13" fill="#1c1917">algorithm-atlas (DivCon)</text>
-<text x="321" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="11" fill="#57534e">算法与数据结构交互图谱</text>
-<line x1="321" y1="184" x2="535" y2="184" stroke="#e4ded3" stroke-width="1"/>
-<circle cx="325" cy="197.5" r="2" fill="#0f766e"/>
-<text x="333" y="201" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">12 Branches · 135 Topics</text>
-<circle cx="325" cy="216.5" r="2" fill="#0f766e"/>
-<text x="333" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">DP, Graph, DSU/SegTree, KMP/SAM</text>
-<circle cx="325" cy="235.5" r="2" fill="#0f766e"/>
-<text x="333" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">135 Markdown Note Templates</text>
-<circle cx="325" cy="254.5" r="2" fill="#0f766e"/>
-<text x="333" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Spaced Repetition (1/3/7/14/30d)</text>
-<circle cx="325" cy="273.5" r="2" fill="#0f766e"/>
-<text x="333" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Web PWA + Android + Windows</text>
-<rect x="582" y="124" width="240" height="180" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.3"/>
-<rect x="582" y="124" width="240" height="3.5" rx="2" fill="#b45309"/>
-<text x="595" y="144" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#b45309" letter-spacing="0.5">STAGE III · STATISTICAL ML</text>
-<text x="595" y="161" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="13" fill="#1c1917">stat-learning-numpy</text>
-<text x="595" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="11" fill="#57534e">李航《统计学习方法》复现</text>
-<line x1="595" y1="184" x2="809" y2="184" stroke="#e4ded3" stroke-width="1"/>
-<circle cx="599" cy="197.5" r="2" fill="#b45309"/>
-<text x="607" y="201" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">19 Pure-NumPy Models (Ch. 2–21)</text>
-<circle cx="599" cy="216.5" r="2" fill="#b45309"/>
-<text x="607" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Perceptron, kNN, CART, SVM/SMO</text>
-<circle cx="599" cy="235.5" r="2" fill="#b45309"/>
-<text x="607" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">EM, HMM, CRF, MCMC, LDA, PageRank</text>
-<circle cx="599" cy="254.5" r="2" fill="#b45309"/>
-<text x="607" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">59 Real Matplotlib Figures</text>
-<circle cx="599" cy="273.5" r="2" fill="#b45309"/>
-<text x="607" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Offline Datasets + unittest Suite</text>
-<rect x="856" y="104" width="240" height="220" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.3"/>
-<rect x="856" y="104" width="240" height="3.5" rx="2" fill="#9a3412"/>
-<text x="869" y="124" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#9a3412" letter-spacing="0.5">STAGE IV · MODERN ML &amp; LLM</text>
-<text x="869" y="141" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="13" fill="#1c1917">machine-learning-dojo</text>
-<text x="869" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="11" fill="#57534e">机器学习与 Micro-GPT 道场</text>
-<line x1="869" y1="164" x2="1083" y2="164" stroke="#e4ded3" stroke-width="1"/>
-<circle cx="873" cy="177.5" r="2" fill="#9a3412"/>
-<text x="881" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">6 Stages · 15 Pure-NumPy Units</text>
-<circle cx="873" cy="196.5" r="2" fill="#9a3412"/>
-<text x="881" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Linear Reg → GBDT → Kernel SVM</text>
-<circle cx="873" cy="215.5" r="2" fill="#9a3412"/>
-<text x="881" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Autograd DAG → Adam → 2D CNN</text>
-<circle cx="873" cy="234.5" r="2" fill="#9a3412"/>
-<text x="881" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Pre-LN Transformer → Micro-GPT</text>
-<circle cx="873" cy="253.5" r="2" fill="#9a3412"/>
-<text x="881" y="257" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">39 Classic Papers &amp; 6 Real Datasets</text>
-<circle cx="873" cy="272.5" r="2" fill="#9a3412"/>
-<text x="881" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#57534e">Zero-Install Pyodide Web Studio</text>
-<text x="560" y="376" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10" fill="#78716c">github.com/Yuze-Li2026  ·  Standing on MIT OCW, Classic Textbooks &amp; Peer-Reviewed Papers</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" role="img" aria-label="CS and AI Self-Study Curriculum Roadmap">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="244" rx="14" fill="#fcfbf9" stroke="#e4dfd5" stroke-width="1.5"/>
+  <text x="32" y="34" font-family="Georgia, Times New Roman, serif" font-size="20" font-weight="700" fill="#14181f">Open-Source CS &amp; Machine Learning Self-Study Curriculum</text>
+  <text x="32" y="54" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">First-principles progression · 5 interactive live web apps · Automated CI &amp; primary-source verification</text>
+  <text x="1168" y="38" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#0f766e">yuze-li2026.github.io</text>
+  <g transform="translate(32.0, 72.0)">
+    <rect x="0" y="0" width="212.8" height="128" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
+    <rect x="0" y="0" width="212.8" height="5" rx="2.5" fill="#1b3b6f"/>
+    <rect x="14" y="18" width="28" height="28" rx="7" fill="#1b3b6f"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fcfbf9">∀</text>
+    <text x="198.8" y="36" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6b7280">STAGE 01</text>
+    <text x="14" y="68" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#14181f">MIT 6.042J</text>
+    <text x="14" y="88" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">Discrete Math</text>
+    <rect x="14" y="99" width="184.8" height="20" rx="5" fill="#f4f1ea"/>
+    <text x="106.4" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#1b3b6f">25 Lectures · 77 Ex.</text>
+  </g>
+  <line x1="246.8" y1="136.0" x2="259.8" y2="136.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g transform="translate(262.8, 72.0)">
+    <rect x="0" y="0" width="212.8" height="128" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
+    <rect x="0" y="0" width="212.8" height="5" rx="2.5" fill="#1b3b6f"/>
+    <rect x="14" y="18" width="28" height="28" rx="7" fill="#1b3b6f"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fcfbf9">λ</text>
+    <text x="198.8" y="36" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6b7280">STAGE 02</text>
+    <text x="14" y="68" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#14181f">MIT 18.06</text>
+    <text x="14" y="88" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">Linear Algebra</text>
+    <rect x="14" y="99" width="184.8" height="20" rx="5" fill="#f4f1ea"/>
+    <text x="106.4" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#1b3b6f">30 Concepts · 66 Edges</text>
+  </g>
+  <line x1="477.6" y1="136.0" x2="490.6" y2="136.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g transform="translate(493.6, 72.0)">
+    <rect x="0" y="0" width="212.8" height="128" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
+    <rect x="0" y="0" width="212.8" height="5" rx="2.5" fill="#0f766e"/>
+    <rect x="14" y="18" width="28" height="28" rx="7" fill="#0f766e"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fcfbf9">Ω</text>
+    <text x="198.8" y="36" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6b7280">STAGE 03</text>
+    <text x="14" y="68" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#14181f">DivCon</text>
+    <text x="14" y="88" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">Algorithms &amp; DS</text>
+    <rect x="14" y="99" width="184.8" height="20" rx="5" fill="#f4f1ea"/>
+    <text x="106.4" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#0f766e">12 Branches · 135 Topics</text>
+  </g>
+  <line x1="708.4" y1="136.0" x2="721.4" y2="136.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g transform="translate(724.4, 72.0)">
+    <rect x="0" y="0" width="212.8" height="128" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
+    <rect x="0" y="0" width="212.8" height="5" rx="2.5" fill="#0f766e"/>
+    <rect x="14" y="18" width="28" height="28" rx="7" fill="#0f766e"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fcfbf9">Σ</text>
+    <text x="198.8" y="36" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6b7280">STAGE 04</text>
+    <text x="14" y="68" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#14181f">Li Hang 2nd Ed.</text>
+    <text x="14" y="88" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">Statistical ML</text>
+    <rect x="14" y="99" width="184.8" height="20" rx="5" fill="#f4f1ea"/>
+    <text x="106.4" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#0f766e">19 Models · 59 Plots</text>
+  </g>
+  <line x1="939.2" y1="136.0" x2="952.2" y2="136.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g transform="translate(955.2, 72.0)">
+    <rect x="0" y="0" width="212.8" height="128" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
+    <rect x="0" y="0" width="212.8" height="5" rx="2.5" fill="#9a3412"/>
+    <rect x="14" y="18" width="28" height="28" rx="7" fill="#9a3412"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fcfbf9">∂</text>
+    <text x="198.8" y="36" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6b7280">STAGE 05</text>
+    <text x="14" y="68" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#14181f">ML Dojo</text>
+    <text x="14" y="88" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">ML → Micro-GPT</text>
+    <rect x="14" y="99" width="184.8" height="20" rx="5" fill="#f4f1ea"/>
+    <text x="106.4" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#9a3412">15 Units · Pyodide</text>
+  </g>
+  <text x="32" y="228" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6b7280">Auto-generated from curriculum.json · MIT OCW + Classic Textbooks + Pure NumPy + Zero-Install GitHub Pages</text>
 </svg>

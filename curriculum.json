@@ -1,0 +1,80 @@
+{
+  "owner": "Yuze-Li2026",
+  "displayName": "Yuze Li",
+  "portalUrl": "https://yuze-li2026.github.io/",
+  "headlineEn": "Open-Source CS & Machine Learning Self-Study Curriculum",
+  "subtitleEn": "Primary-source-grounded study notes, interactive knowledge graphs, and pure-NumPy implementations — from MIT foundational mathematics to modern Transformers and Micro-GPT.",
+  "subtitleZh": "面向自学者的开源计算机与机器学习核心课程体系：立足一手经典教材与论文，全部配备零安装在线交互站点与自动化 CI 校验。",
+  "repositories": [
+    {
+      "stage": "01 · Discrete Math",
+      "name": "discrete-mathematics",
+      "symbol": "∀",
+      "shortTitle": "MIT 6.042J",
+      "subTitle": "Discrete Math",
+      "metric": "25 Lectures · 77 Ex.",
+      "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/",
+      "liveLabel": "Online Reader",
+      "ciWorkflow": "ci.yml",
+      "accent": "#1b3b6f",
+      "coverage": "**MIT 6.042J (Fall 2010)** — 25 lectures (Proofs, Number Theory & RSA, Graph Theory, Recurrences, Discrete Probability), cheatsheet, glossary, Python verifiers & live KaTeX/Mermaid reader"
+    },
+    {
+      "stage": "02 · Linear Algebra",
+      "name": "linear-algebra-map",
+      "symbol": "λ",
+      "shortTitle": "MIT 18.06",
+      "subTitle": "Linear Algebra",
+      "metric": "30 Concepts · 66 Edges",
+      "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/",
+      "liveLabel": "Interactive DAG",
+      "ciWorkflow": "ci.yml",
+      "accent": "#1b3b6f",
+      "coverage": "**MIT 18.06 (Gilbert Strang)** — 30 concept notes with verified prerequisite DAG, KaTeX derivations, worked examples, Obsidian vault, 35 OCW video anchors & live DAG explorer"
+    },
+    {
+      "stage": "03 · Algorithms & DS",
+      "name": "algorithm-atlas",
+      "symbol": "Ω",
+      "shortTitle": "DivCon",
+      "subTitle": "Algorithms & DS",
+      "metric": "12 Branches · 135 Topics",
+      "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/",
+      "liveLabel": "Web PWA",
+      "ciWorkflow": "ci.yml",
+      "accent": "#0f766e",
+      "coverage": "**DivCon** — 12 branches, 135 topics (DP, Graphs, Segment Tree/DSU, KMP/SAM, Geometry, Number Theory, Game Theory) with Markdown notes, 235 problems, spaced repetition & Web/Android/Windows apps"
+    },
+    {
+      "stage": "04 · Statistical ML",
+      "name": "stat-learning-numpy",
+      "symbol": "Σ",
+      "shortTitle": "Li Hang 2nd Ed.",
+      "subTitle": "Statistical ML",
+      "metric": "19 Models · 59 Plots",
+      "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/",
+      "liveLabel": "59-Plot Atlas",
+      "ciWorkflow": "ci.yml",
+      "accent": "#0f766e",
+      "coverage": "**Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models (Perceptron, kNN, CART, SVM-SMO, AdaBoost, EM, HMM, CRF, SVD, PCA, MCMC, LDA, PageRank), 59 real plots & strict tests"
+    },
+    {
+      "stage": "05 · Modern ML & LLM",
+      "name": "machine-learning-dojo",
+      "symbol": "∂",
+      "shortTitle": "ML Dojo",
+      "subTitle": "ML → Micro-GPT",
+      "metric": "15 Units · Pyodide",
+      "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
+      "liveLabel": "Pyodide Studio",
+      "ciWorkflow": "ci.yml",
+      "accent": "#9a3412",
+      "coverage": "**Flagship Workbench** — 6 stages, 15 pure-NumPy units (Linear Regression → Autograd → CNN → Pre-LN Transformer → Calibration/SHAP → Micro-GPT), 39 primary papers, 6 SHA-256 datasets & live ECharts traces"
+    }
+  ],
+  "plannedTracks": [
+    "Probability, Statistics & Information Theory",
+    "Computer Systems & High-Performance Numerical Computing (GEMM / Autograd IR)",
+    "Reinforcement Learning & LLM Post-Training (MDP / PPO / DPO)"
+  ]
+}
