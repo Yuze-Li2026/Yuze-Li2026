@@ -4,6 +4,10 @@
 
 面向自学者的开源计算机与机器学习核心课程体系：立足一手经典教材与论文，从数学基础与算法数据结构一路贯通至纯 NumPy 手写统计学习、深度学习与 Micro-GPT。
 
+<p align="center">
+  <img src="assets/cs-ai-roadmap.svg" alt="CS &amp; AI Self-Study Curriculum Roadmap" width="100%" />
+</p>
+
 ---
 
 ## Learning Roadmap / 开源项目总览
