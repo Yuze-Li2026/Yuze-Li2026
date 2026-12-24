@@ -36,7 +36,8 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
         portal = json.loads(Path(source).read_text(encoding="utf-8"))
 
     prof = portal["profile"]
-    ordered_projects = sorted(portal["projects"], key=lambda x: x.get("order", 99))
+    combined = list(portal.get("studyBase", [])) + list(portal.get("projects", []))
+    ordered_projects = sorted(combined, key=lambda x: x.get("order", 99))
     cur = {
         "owner": prof["handle"],
         "portalUrl": prof["portalUrl"],

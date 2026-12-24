@@ -53,7 +53,7 @@
       "subTitle": "ML → Micro-GPT",
       "metric": "15 Units · Pyodide",
       "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
-      "liveLabel": "Live",
+      "liveLabel": "Workbench",
       "accent": "#1b3b6f",
       "focus": "15 pure-NumPy units (Linear Regression → Micro-GPT), 39 primary sources & Pyodide WASM studio"
     }
