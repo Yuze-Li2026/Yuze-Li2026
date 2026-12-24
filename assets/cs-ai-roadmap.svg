@@ -6,7 +6,7 @@
   </defs>
   <rect x="0" y="0" width="1200" height="244" rx="14" fill="#fcfbf9" stroke="#e4dfd5" stroke-width="1.5"/>
   <text x="32" y="34" font-family="Georgia, Times New Roman, serif" font-size="20" font-weight="700" fill="#14181f">Open-Source CS &amp; Machine Learning Self-Study Curriculum</text>
-  <text x="32" y="54" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">First-principles progression · 5 interactive live web apps · Automated CI &amp; primary-source verification</text>
+  <text x="32" y="54" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#4b5563">Yuze Li · School of Software, Nanchang University · 5 interactive web apps · Automated CI</text>
   <text x="1168" y="38" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#0f766e">yuze-li2026.github.io</text>
   <g transform="translate(32.0, 72.0)">
     <rect x="0" y="0" width="212.8" height="128" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
