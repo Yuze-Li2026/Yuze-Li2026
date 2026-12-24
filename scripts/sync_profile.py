@@ -57,6 +57,7 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
                 }
                 for p in portal["projects"]
             ],
+            "honors": portal.get("honors", []),
             "plannedTracks": [tr["titleEn"] for tr in portal.get("plannedTracks", [])],
         }
     )
@@ -172,6 +173,17 @@ def generate_readme(cfg: dict) -> str:
         "1. **Primary Sources First**: Every track anchors directly to MIT OCW lectures, classic textbooks (*CS229*, *ISLP*, *ESLII*, *PRML*, *MML*, *Goodfellow DL*, Li Hang), and original peer-reviewed papers.",
         "2. **From-Scratch Pure NumPy**: Core statistical, deep learning, and Transformer/Micro-GPT algorithms are implemented without black-box ML frameworks so every gradient, matrix factorization, and numerical boundary is transparent.",
         "3. **Zero-Install Interactive Tools & Automated CI**: Every repository deploys an interactive GitHub Pages web interface and enforces automated verification (math verifiers, DAG acyclicity, AST signature parity, mutation tests).",
+    ]
+    if cfg.get("honors"):
+        lines += [
+            "",
+            "## Honors & Awards / 获奖经历",
+            "",
+        ]
+        for h in cfg["honors"]:
+            lines.append(f"- **{h.get('date', '')}** · {h.get('titleEn', '')} — {h.get('detailEn', '')}")
+
+    lines += [
         "",
         "## Upcoming Expansion Tracks / 持续扩展方向",
         "",

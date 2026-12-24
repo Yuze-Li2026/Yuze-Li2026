@@ -84,5 +84,14 @@
     "Probability, Statistics & Information Theory",
     "Computer Systems & Numerical Computing",
     "Reinforcement Learning & LLM Post-Training"
+  ],
+  "honors": [
+    {
+      "date": "2026-11",
+      "titleEn": "Excellence Award — CAET \"AI + Education\" Innovative Application Skills Competition (Team Lead)",
+      "titleZh": "中国教育技术协会（CAET）“AI+教育”创新应用技能大赛 · 优秀奖（团队负责人）",
+      "detailEn": "Collegiate AI Innovation & Entrepreneurship Track (AI Agent) · Project: \"AI Infra Lab — An AI-Collaborative Open-Source Engineering Learning & Practice Platform\" (Independent Student Team, Nanchang University) · Issued by China Association for Educational Technology (CAET).",
+      "detailZh": "大学生 AI 创新创业组 · 大学生 OPC 创新创业 AI Agent 赛道 · 获奖作品：《AI Infra Lab——AI 协同构建的开源工程学习与实践平台》（无指导教师独立团队，南昌大学）· 颁发单位：中国教育技术协会（CAET）。"
+    }
   ]
 }

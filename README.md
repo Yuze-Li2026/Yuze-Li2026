@@ -32,6 +32,10 @@
 2. **From-Scratch Pure NumPy**: Core statistical, deep learning, and Transformer/Micro-GPT algorithms are implemented without black-box ML frameworks so every gradient, matrix factorization, and numerical boundary is transparent.
 3. **Zero-Install Interactive Tools & Automated CI**: Every repository deploys an interactive GitHub Pages web interface and enforces automated verification (math verifiers, DAG acyclicity, AST signature parity, mutation tests).
 
+## Honors & Awards / 获奖经历
+
+- **2026-11** · Excellence Award — CAET "AI + Education" Innovative Application Skills Competition (Team Lead) — Collegiate AI Innovation & Entrepreneurship Track (AI Agent) · Project: "AI Infra Lab — An AI-Collaborative Open-Source Engineering Learning & Practice Platform" (Independent Student Team, Nanchang University) · Issued by China Association for Educational Technology (CAET).
+
 ## Upcoming Expansion Tracks / 持续扩展方向
 
 - Probability, Statistics & Information Theory
