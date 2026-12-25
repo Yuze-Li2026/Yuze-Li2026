@@ -2,9 +2,11 @@
   "owner": "Yuze-Li2026",
   "portalUrl": "https://yuze-li2026.github.io/",
   "email": "frederigjwilkinsegv104@gmail.com",
+  "emailSecondary": "2156219087@qq.com",
   "repositories": [
     {
       "name": "discrete-mathematics",
+      "displayTitle": "MIT 6.042J · Discrete Mathematics",
       "symbol": "∀",
       "shortTitle": "MIT 6.042J",
       "subTitle": "Discrete Math",
@@ -12,10 +14,12 @@
       "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/",
       "liveLabel": "Reader",
       "accent": "#1b3b6f",
-      "focus": "MIT 6.042J (Fall 2010): 25 lectures, 77 exercises, cheatsheet & Python verifiers"
+      "preview": "assets/previews/discrete-mathematics.jpg",
+      "focus": "MIT 6.042J (Fall 2010) — 25 lectures, 77 exercises, cheatsheet & Python verifiers."
     },
     {
       "name": "linear-algebra-map",
+      "displayTitle": "MIT 18.06 · Linear Algebra",
       "symbol": "λ",
       "shortTitle": "MIT 18.06",
       "subTitle": "Linear Algebra",
@@ -23,10 +27,12 @@
       "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/",
       "liveLabel": "Workbench",
       "accent": "#1b3b6f",
-      "focus": "MIT 18.06 (Gilbert Strang): 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures"
+      "preview": "assets/previews/linear-algebra-map.jpg",
+      "focus": "MIT 18.06 (Gilbert Strang) — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures."
     },
     {
       "name": "algorithm-atlas",
+      "displayTitle": "DivCon · Algorithm Atlas",
       "symbol": "Ω",
       "shortTitle": "DivCon",
       "subTitle": "Algorithms & DS",
@@ -34,10 +40,12 @@
       "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/",
       "liveLabel": "Web App",
       "accent": "#0f766e",
-      "focus": "DivCon: 12 branches, 135 DSA topics, Markdown notes & spaced repetition"
+      "preview": "assets/previews/algorithm-atlas.jpg",
+      "focus": "DivCon — 12 branches, 135 DSA topics, Markdown notes & spaced repetition."
     },
     {
       "name": "stat-learning-numpy",
+      "displayTitle": "Li Hang · Statistical Learning",
       "symbol": "Σ",
       "shortTitle": "Li Hang",
       "subTitle": "Statistical ML",
@@ -45,10 +53,12 @@
       "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/",
       "liveLabel": "Atlas",
       "accent": "#0f766e",
-      "focus": "Li Hang's *Statistical Learning Method* (2nd Ed.): 19 pure-NumPy models, 59 plots & tests"
+      "preview": "assets/previews/stat-learning-numpy.jpg",
+      "focus": "Li Hang's <i>Statistical Learning Method</i> (2nd Ed.) — 19 pure-NumPy models, 59 plots & tests."
     },
     {
       "name": "machine-learning-dojo",
+      "displayTitle": "Machine Learning Dojo",
       "symbol": "∂",
       "shortTitle": "ML Dojo",
       "subTitle": "ML → Micro-GPT",
@@ -56,7 +66,8 @@
       "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
       "liveLabel": "Studio",
       "accent": "#1b3b6f",
-      "focus": "15 pure-NumPy units from linear regression to Micro-GPT, 39 primary sources & Pyodide studio"
+      "preview": "assets/previews/machine-learning-dojo.jpg",
+      "focus": "15 pure-NumPy units from Linear Regression to Micro-GPT, backed by 39 primary sources and an in-browser Pyodide studio."
     }
   ]
 }
