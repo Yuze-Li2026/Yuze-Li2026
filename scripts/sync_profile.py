@@ -250,10 +250,10 @@ def _uniform_row(owner: str, r: dict) -> list[str]:
 
     return [
         "  <tr>",
-        '    <td width="28%" valign="middle">',
-        f'      <a href="{live_url}"><img src="{preview}" alt="{alt}" width="100%" /></a>',
+        '    <td width="230" valign="middle">',
+        f'      <a href="{live_url}"><img src="{preview}" alt="{alt}" width="210" /></a>',
         "    </td>",
-        '    <td width="72%" valign="middle">',
+        '    <td width="640" valign="middle">',
         f'      <strong><a href="{repo_url}">{html.escape(title)}</a></strong> &nbsp;·&nbsp; <a href="{live_url}">{html.escape(label)} ↗</a>',
         "      <br />",
         f'      <sub>{focus}</sub>',
