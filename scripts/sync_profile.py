@@ -66,15 +66,15 @@ def generate_roadmap_svg(cfg: dict, dark: bool = False) -> str:
     cols = min(5, max(1, n))
     rows = math.ceil(n / cols)
 
-    bg = "#0d1117" if dark else "#faf9f6"
-    border = "#30363d" if dark else "#e6e2d9"
-    card_bg = "#161b22" if dark else "#ffffff"
-    ink = "#e6edf3" if dark else "#1c1917"
-    ink2 = "#8b949e" if dark else "#57534e"
-    ink3 = "#6e7681" if dark else "#78716c"
-    arrow_c = "#484f58" if dark else "#94a3b8"
+    bg = "#111317" if dark else "#faf9f6"
+    border = "#252b36" if dark else "#e6e2d9"
+    card_bg = "#161920" if dark else "#ffffff"
+    ink = "#e6e4de" if dark else "#1c1917"
+    ink2 = "#9ca3af" if dark else "#57534e"
+    ink3 = "#6b7280" if dark else "#78716c"
+    arrow_c = "#4b5563" if dark else "#94a3b8"
 
-    accent_dark = {"#1b3b6f": "#6ba3ff", "#0f766e": "#34d399", "#9a3412": "#f59e0b"}
+    accent_dark = {"#1b3b6f": "#7ea8e8", "#0f766e": "#34d399", "#9a3412": "#e09f6d"}
 
     pad_x = 24
     gap_x = 18
