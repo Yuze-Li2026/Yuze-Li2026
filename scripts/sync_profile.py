@@ -346,23 +346,34 @@ def generate_readme(cfg: dict) -> str:
             f"| [`{r['name']}`]({repo_url}) | {prov} | [{label}&nbsp;↗]({r['liveUrl']}) |"
         )
 
-    # Complete, truly centered visual gallery: ALL previews exact same 272px width, balanced 3 + 2 rows
+    # Complete, balanced Bento visual gallery covering ALL repositories (e.g., 5 -> 3-up + 2-up)
     idx = 0
     for row_size in _partition_rows(len(repos)):
         row_items = repos[idx : idx + row_size]
         idx += row_size
-        lines.append("")
-        lines.append('<p align="center">')
-        row_tags = []
+        col_w = "430" if row_size == 2 else ("33%" if row_size == 3 else "860")
+        lines += [
+            "",
+            "<table>",
+            "  <tr>",
+        ]
         for r in row_items:
             preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
             caption = r.get("caption") or GALLERY_CAPTIONS.get(r["name"], r["name"])
             alt = html.escape(caption)
-            row_tags.append(
-                f'  <a href="{r["liveUrl"]}" title="{alt}"><img src="{preview}" alt="{alt}" width="272" /></a>'
-            )
-        lines.append("\n  &nbsp;\n".join(row_tags))
-        lines.append("</p>")
+            # Keep thumbnail scale visually balanced across 3-up (255px) and 2-up (292px) rows while staying 846px flush
+            img_w = "292" if row_size == 2 else "100%"
+            lines += [
+                f'    <td width="{col_w}" align="center" valign="top">',
+                f'      <a href="{r["liveUrl"]}"><img src="{preview}" alt="{alt}" width="{img_w}" /></a>',
+                "      <br />",
+                f'      <sub><a href="{r["liveUrl"]}"><strong>{html.escape(caption)}</strong>&nbsp;↗</a></sub>',
+                "    </td>",
+            ]
+        lines += [
+            "  </tr>",
+            "</table>",
+        ]
 
     lines += [
         "",
