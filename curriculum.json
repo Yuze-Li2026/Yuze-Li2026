@@ -1,61 +1,62 @@
 {
   "owner": "Yuze-Li2026",
   "portalUrl": "https://yuze-li2026.github.io/",
+  "email": "frederigjwilkinsegv104@gmail.com",
   "repositories": [
     {
       "name": "discrete-mathematics",
       "symbol": "∀",
       "shortTitle": "MIT 6.042J",
       "subTitle": "Discrete Math",
-      "metric": "25 Lectures · 77 Ex.",
+      "metric": "25 Lectures",
       "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/",
       "liveLabel": "Reader",
       "accent": "#1b3b6f",
-      "focus": "MIT 6.042J (Fall 2010) 25-lecture Chinese notes, cheatsheet, glossary & Python verifiers"
+      "focus": "MIT 6.042J (Fall 2010): 25 lectures, 77 exercises, cheatsheet & Python verifiers"
     },
     {
       "name": "linear-algebra-map",
       "symbol": "λ",
       "shortTitle": "MIT 18.06",
       "subTitle": "Linear Algebra",
-      "metric": "30 Concepts · 66 Edges",
+      "metric": "30 Concepts",
       "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/",
-      "liveLabel": "Reader & DAG",
+      "liveLabel": "Workbench",
       "accent": "#1b3b6f",
-      "focus": "MIT 18.06 (Gilbert Strang) 30-concept Obsidian vault & interactive prerequisite DAG"
+      "focus": "MIT 18.06 (Gilbert Strang): 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures"
     },
     {
       "name": "algorithm-atlas",
       "symbol": "Ω",
       "shortTitle": "DivCon",
       "subTitle": "Algorithms & DS",
-      "metric": "12 Branches · 135 Topics",
+      "metric": "135 Topics",
       "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/",
       "liveLabel": "Web App",
       "accent": "#0f766e",
-      "focus": "DivCon 12-branch, 135-topic DSA knowledge graph with spaced repetition (Web / Android / Windows)"
+      "focus": "DivCon: 12 branches, 135 DSA topics, Markdown notes & spaced repetition"
     },
     {
       "name": "stat-learning-numpy",
       "symbol": "Σ",
-      "shortTitle": "Li Hang 2nd Ed.",
+      "shortTitle": "Li Hang",
       "subTitle": "Statistical ML",
-      "metric": "19 Models · 59 Plots",
+      "metric": "19 Models",
       "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/",
       "liveLabel": "Atlas",
       "accent": "#0f766e",
-      "focus": "Li Hang's Statistical Learning Method (2nd Ed.) — 19 pure-NumPy models, 59 plots & tests"
+      "focus": "Li Hang's *Statistical Learning Method* (2nd Ed.): 19 pure-NumPy models, 59 plots & tests"
     },
     {
       "name": "machine-learning-dojo",
       "symbol": "∂",
       "shortTitle": "ML Dojo",
       "subTitle": "ML → Micro-GPT",
-      "metric": "15 Units · Pyodide",
+      "metric": "15 Units",
       "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
-      "liveLabel": "Workbench",
+      "liveLabel": "Studio",
       "accent": "#1b3b6f",
-      "focus": "15 pure-NumPy units (Linear Regression → Micro-GPT), 39 primary sources & Pyodide WASM studio"
+      "focus": "15 pure-NumPy units from linear regression to Micro-GPT, 39 primary sources & Pyodide studio"
     }
   ]
 }

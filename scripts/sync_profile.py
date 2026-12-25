@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimalist generator for Yuze-Li2026 GitHub Profile README & light/dark roadmap SVGs.
+"""Minimalist editorial generator for Yuze-Li2026 GitHub Profile README & light/dark roadmap SVGs.
 
 Usage:
   python scripts/sync_profile.py                       # Regenerate from local curriculum.json
@@ -20,11 +20,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 SHORT_FOCUS = {
-    "discrete-mathematics": "MIT 6.042J (Fall 2010) 25-lecture Chinese notes, cheatsheet, glossary & Python verifiers",
-    "linear-algebra-map": "MIT 18.06 (Gilbert Strang) 30-concept Obsidian vault & interactive prerequisite DAG",
-    "algorithm-atlas": "DivCon 12-branch, 135-topic DSA knowledge graph with spaced repetition (Web / Android / Windows)",
-    "stat-learning-numpy": "Li Hang's Statistical Learning Method (2nd Ed.) — 19 pure-NumPy models, 59 plots & tests",
-    "machine-learning-dojo": "15 pure-NumPy units (Linear Regression → Micro-GPT), 39 primary sources & Pyodide WASM studio",
+    "discrete-mathematics": "MIT 6.042J (Fall 2010): 25 lectures, 77 exercises, cheatsheet & Python verifiers",
+    "linear-algebra-map": "MIT 18.06 (Gilbert Strang): 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures",
+    "algorithm-atlas": "DivCon: 12 branches, 135 DSA topics, Markdown notes & spaced repetition",
+    "stat-learning-numpy": "Li Hang's *Statistical Learning Method* (2nd Ed.): 19 pure-NumPy models, 59 plots & tests",
+    "machine-learning-dojo": "15 pure-NumPy units from linear regression to Micro-GPT, 39 primary sources & Pyodide studio",
+}
+
+LIVE_LABELS = {
+    "discrete-mathematics": "Reader",
+    "linear-algebra-map": "Workbench",
+    "algorithm-atlas": "Web App",
+    "stat-learning-numpy": "Atlas",
+    "machine-learning-dojo": "Studio",
+}
+
+CARD_METRICS = {
+    "discrete-mathematics": "25 Lectures",
+    "linear-algebra-map": "30 Concepts",
+    "algorithm-atlas": "135 Topics",
+    "stat-learning-numpy": "19 Models",
+    "machine-learning-dojo": "15 Units",
+}
+
+CARD_TITLES = {
+    "stat-learning-numpy": "Li Hang",
 }
 
 
@@ -41,15 +61,16 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
     cur = {
         "owner": prof["handle"],
         "portalUrl": prof["portalUrl"],
+        "email": prof.get("contacts", {}).get("emailPrimary", "frederigjwilkinsegv104@gmail.com"),
         "repositories": [
             {
                 "name": p["id"],
                 "symbol": p["symbol"],
-                "shortTitle": p.get("shortTitle", p["titleEn"]),
+                "shortTitle": CARD_TITLES.get(p["id"], p.get("shortTitle", p["titleEn"])),
                 "subTitle": p.get("subTitle", p["category"]),
-                "metric": p.get("metricShort", ""),
+                "metric": CARD_METRICS.get(p["id"], p.get("metricShort", "")),
                 "liveUrl": p["live"],
-                "liveLabel": p.get("liveLabelEn", "Live"),
+                "liveLabel": LIVE_LABELS.get(p["id"], p.get("liveLabelEn", "Live")),
                 "accent": p.get("accent", "#1b3b6f"),
                 "focus": SHORT_FOCUS.get(p["id"], p["summaryEn"]),
             }
@@ -66,61 +87,126 @@ def generate_roadmap_svg(cfg: dict, dark: bool = False) -> str:
     cols = min(5, max(1, n))
     rows = math.ceil(n / cols)
 
-    bg = "#111317" if dark else "#faf9f6"
-    border = "#252b36" if dark else "#e6e2d9"
-    card_bg = "#161920" if dark else "#ffffff"
-    ink = "#e6e4de" if dark else "#1c1917"
-    ink2 = "#9ca3af" if dark else "#57534e"
-    ink3 = "#6b7280" if dark else "#78716c"
-    arrow_c = "#4b5563" if dark else "#94a3b8"
+    if dark:
+        card_top = "#171c25"
+        card_bot = "#111317"
+        card_stroke = "#262d3a"
+        top_glow = "#7ea8e8"
+        accent = "#7ea8e8"
+        glyph_bg = "rgba(126, 168, 232, 0.09)"
+        glyph_stroke = "rgba(126, 168, 232, 0.22)"
+        ink = "#eef0f4"
+        ink2 = "#9ca3af"
+        ink3 = "#6e7681"
+        rule_c = "#2a313e"
+        arrow_c = "#4c586b"
+    else:
+        card_top = "#ffffff"
+        card_bot = "#faf9f5"
+        card_stroke = "#e4e0d8"
+        top_glow = "#1b3b6f"
+        accent = "#1b3b6f"
+        glyph_bg = "rgba(27, 59, 111, 0.06)"
+        glyph_stroke = "rgba(27, 59, 111, 0.16)"
+        ink = "#18181b"
+        ink2 = "#57534e"
+        ink3 = "#78716c"
+        rule_c = "#e5e1d8"
+        arrow_c = "#9ca3af"
 
-    accent_dark = {"#1b3b6f": "#7ea8e8", "#0f766e": "#34d399", "#9a3412": "#e09f6d"}
-
-    pad_x = 24
+    width = 880
+    pad_x = 4
     gap_x = 18
-    card_h = 108
+    header_h = 40
+    card_h = 136
     gap_y = 20
-    width = 1200
+    pad_bottom = 8
     card_w = (width - 2 * pad_x - (cols - 1) * gap_x) / cols
-    pad_y = 20
-    height = int(pad_y * 2 + rows * card_h + (rows - 1) * gap_y)
+    height = int(header_h + rows * card_h + (rows - 1) * gap_y + pad_bottom)
+
+    portal_host = cfg["portalUrl"].replace("https://", "").rstrip("/")
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="CS and ML Repositories">',
-        '  <defs>',
-        '    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">',
-        f'      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{arrow_c}"/>',
-        '    </marker>',
-        '  </defs>',
-        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="10" fill="{bg}" stroke="{border}" stroke-width="1.2"/>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="CS and Machine Learning Foundations">',
+        "  <defs>",
+        '    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">',
+        f'      <stop offset="0%" stop-color="{card_top}"/>',
+        f'      <stop offset="100%" stop-color="{card_bot}"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="topHighlight" x1="0%" y1="0%" x2="100%" y2="0%">',
+        f'      <stop offset="0%" stop-color="{top_glow}" stop-opacity="0"/>',
+        f'      <stop offset="50%" stop-color="{top_glow}" stop-opacity="0.55"/>',
+        f'      <stop offset="100%" stop-color="{top_glow}" stop-opacity="0"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="hairline" x1="0%" y1="0%" x2="100%" y2="0%">',
+        f'      <stop offset="0%" stop-color="{rule_c}" stop-opacity="0.25"/>',
+        f'      <stop offset="15%" stop-color="{rule_c}" stop-opacity="1"/>',
+        f'      <stop offset="85%" stop-color="{rule_c}" stop-opacity="1"/>',
+        f'      <stop offset="100%" stop-color="{rule_c}" stop-opacity="0.25"/>',
+        "    </linearGradient>",
+        '    <marker id="chev" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">',
+        f'      <path d="M 1 1.2 L 6.2 4 L 1 6.8" fill="none" stroke="{arrow_c}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>',
+        "    </marker>",
+        "  </defs>",
+        "",
+        "  <!-- Editorial Header -->",
+        f'  <text x="{pad_x}" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="{ink3}">FOUNDATIONS  ·  MATHEMATICS → ALGORITHMS → MACHINE LEARNING</text>',
+        f'  <text x="{width - pad_x}" y="18" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{accent}">{html.escape(portal_host)}</text>',
+        f'  <line x1="{pad_x}" y1="28" x2="{width - pad_x}" y2="28" stroke="url(#hairline)" stroke-width="1"/>',
     ]
 
     for idx, r in enumerate(repos):
         row = idx // cols
         col = idx % cols
         x = pad_x + col * (card_w + gap_x)
-        y = pad_y + row * (card_h + gap_y)
-        base_accent = r.get("accent", "#1b3b6f")
-        accent = accent_dark.get(base_accent, base_accent) if dark else base_accent
+        y = header_h + row * (card_h + gap_y)
         num = f"{idx + 1:02d}"
+        title = CARD_TITLES.get(r["name"], r["shortTitle"])
+        metric = CARD_METRICS.get(r["name"], r.get("metric", ""))
 
         parts.append(f'  <g transform="translate({x:.1f}, {y:.1f})">')
-        parts.append(f'    <rect x="0" y="0" width="{card_w:.1f}" height="{card_h}" rx="8" fill="{card_bg}" stroke="{border}" stroke-width="1.1"/>')
-        parts.append(f'    <rect x="0" y="0" width="{card_w:.1f}" height="3" rx="1.5" fill="{accent}"/>')
-        parts.append(f'    <text x="14" y="27" font-family="Georgia, serif" font-size="16" font-weight="700" fill="{accent}">{html.escape(r["symbol"])}</text>')
-        parts.append(f'    <text x="{card_w - 14:.1f}" y="26" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="{ink3}">{num}</text>')
-        parts.append(f'    <text x="14" y="55" font-family="Georgia, serif" font-size="15" font-weight="700" fill="{ink}">{html.escape(r["shortTitle"])}</text>')
-        parts.append(f'    <text x="14" y="75" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.2" fill="{ink2}">{html.escape(r["subTitle"])}</text>')
-        parts.append(f'    <text x="14" y="95" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="{ink3}">{html.escape(r["metric"])}</text>')
-        parts.append('  </g>')
+        parts.append(
+            f'    <rect x="0.5" y="0.5" width="{card_w - 1:.1f}" height="{card_h - 1}" rx="10" fill="url(#cardBg)" stroke="{card_stroke}" stroke-width="1"/>'
+        )
+        parts.append(
+            f'    <line x1="16" y1="1" x2="{card_w - 16:.1f}" y2="1" stroke="url(#topHighlight)" stroke-width="1.4" stroke-linecap="round"/>'
+        )
+        # Math glyph medallion
+        parts.append(
+            f'    <rect x="14" y="14" width="30" height="30" rx="7" fill="{glyph_bg}" stroke="{glyph_stroke}" stroke-width="1"/>'
+        )
+        parts.append(
+            f'    <text x="29" y="35" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="17" font-weight="700" fill="{accent}">{html.escape(r["symbol"])}</text>'
+        )
+        # Step index
+        parts.append(
+            f'    <text x="{card_w - 14:.1f}" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{ink3}">{num}</text>'
+        )
+        # Title & Subtitle
+        parts.append(
+            f'    <text x="14" y="70" font-family="Georgia, \'Times New Roman\', serif" font-size="15.5" font-weight="700" fill="{ink}">{html.escape(title)}</text>'
+        )
+        parts.append(
+            f'    <text x="14" y="90" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="12" fill="{ink2}">{html.escape(r["subTitle"])}</text>'
+        )
+        # Subtle internal rule + clean metric
+        parts.append(
+            f'    <line x1="14" y1="106" x2="{card_w - 14:.1f}" y2="106" stroke="{rule_c}" stroke-width="0.9"/>'
+        )
+        parts.append(
+            f'    <text x="14" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{ink3}">{html.escape(metric)}</text>'
+        )
+        parts.append("  </g>")
 
         if col < cols - 1 and idx < n - 1:
             ax1 = x + card_w + 3
             ax2 = x + card_w + gap_x - 3
             ay = y + card_h / 2
-            parts.append(f'  <line x1="{ax1:.1f}" y1="{ay:.1f}" x2="{ax2:.1f}" y2="{ay:.1f}" stroke="{arrow_c}" stroke-width="1.3" marker-end="url(#arrow)"/>')
+            parts.append(
+                f'  <line x1="{ax1:.1f}" y1="{ay:.1f}" x2="{ax2:.1f}" y2="{ay:.1f}" stroke="{arrow_c}" stroke-width="1.2" marker-end="url(#chev)"/>'
+            )
 
-    parts.append('</svg>\n')
+    parts.append("</svg>\n")
     svg = "\n".join(parts)
     ET.fromstring(svg)
     return svg
@@ -129,29 +215,37 @@ def generate_roadmap_svg(cfg: dict, dark: bool = False) -> str:
 def generate_readme(cfg: dict) -> str:
     owner = cfg["owner"]
     portal = cfg["portalUrl"]
+    portal_host = portal.replace("https://", "").rstrip("/")
+    email = cfg.get("email", "frederigjwilkinsegv104@gmail.com")
     repos = cfg["repositories"]
 
     lines = [
         '<p align="center">',
         f'  <a href="{portal}">',
-        '    <picture>',
+        "    <picture>",
         '      <source media="(prefers-color-scheme: dark)" srcset="assets/cs-ai-roadmap-dark.svg" />',
-        '      <img src="assets/cs-ai-roadmap.svg" alt="CS and ML Repositories" width="100%" />',
-        '    </picture>',
-        '  </a>',
+        '      <img src="assets/cs-ai-roadmap.svg" alt="CS and Machine Learning Foundations" width="100%" />',
+        "    </picture>",
+        "  </a>",
         "</p>",
         "",
-        "| Repository | Online | Focus |",
-        "| --- | --- | --- |",
+        "<br />",
+        "",
     ]
 
     for r in repos:
         repo_url = f"https://github.com/{owner}/{r['name']}"
-        lines.append(f"| [`{r['name']}`]({repo_url}) | [{r['liveLabel']}]({r['liveUrl']}) | {r['focus']} |")
+        label = LIVE_LABELS.get(r["name"], r.get("liveLabel", "Live"))
+        focus = SHORT_FOCUS.get(r["name"], r["focus"])
+        lines.append(f"- **[{r['name']}]({repo_url})** — {focus} · [{label} ↗]({r['liveUrl']})")
 
     lines += [
         "",
-        f"[{portal.replace('https://', '').rstrip('/')}]({portal})",
+        "---",
+        "",
+        '<p align="right">',
+        f'  <sub><a href="{portal}">{portal_host}</a> &nbsp;·&nbsp; <a href="mailto:{email}">Email</a></sub>',
+        "</p>",
         "",
     ]
     return "\n".join(lines)
