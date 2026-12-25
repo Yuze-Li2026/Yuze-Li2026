@@ -1,13 +1,12 @@
 {
   "owner": "Yuze-Li2026",
   "portalUrl": "https://yuze-li2026.github.io/",
-  "email": "frederigjwilkinsegv104@gmail.com",
-  "emailSecondary": "2156219087@qq.com",
   "repositories": [
     {
       "name": "discrete-mathematics",
       "area": "Discrete Math",
       "symbol": "∀",
+      "caption": "MIT 6.042J · Discrete Math",
       "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/",
       "liveLabel": "Reader",
       "preview": "assets/previews/discrete-mathematics.jpg",
@@ -17,6 +16,7 @@
       "name": "linear-algebra-map",
       "area": "Linear Algebra",
       "symbol": "λ",
+      "caption": "MIT 18.06 · Linear Algebra DAG",
       "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/",
       "liveLabel": "Workbench",
       "preview": "assets/previews/linear-algebra-map.jpg",
@@ -26,15 +26,17 @@
       "name": "algorithm-atlas",
       "area": "Algorithms & DS",
       "symbol": "Ω",
+      "caption": "Algorithm Atlas · 12-Branch Map",
       "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/",
       "liveLabel": "Web App",
       "preview": "assets/previews/algorithm-atlas.jpg",
-      "provenance": "**Algorithms & Data Structures** — 12 branches, 135 topics, offline Markdown notes & spaced repetition"
+      "provenance": "**Algorithms & Data Structures** — 12 branches, 135 topics, offline notes & spaced repetition"
     },
     {
       "name": "stat-learning-numpy",
       "area": "Statistical ML",
       "symbol": "Σ",
+      "caption": "Li Hang · Statistical Learning (59 Plots)",
       "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/",
       "liveLabel": "Atlas",
       "preview": "assets/previews/stat-learning-numpy.jpg",
@@ -44,6 +46,7 @@
       "name": "machine-learning-dojo",
       "area": "ML → Micro-GPT",
       "symbol": "∂",
+      "caption": "Machine Learning Dojo · Pyodide Studio",
       "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
       "liveLabel": "Studio",
       "preview": "assets/previews/machine-learning-dojo.jpg",

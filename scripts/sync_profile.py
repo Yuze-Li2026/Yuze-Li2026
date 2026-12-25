@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Editorial generator for Yuze-Li2026 GitHub Profile README & bespoke mathematical hero artwork SVGs.
+"""Editorial generator for Yuze-Li2026 GitHub Profile README & bespoke CS & AI hero artwork SVGs.
 
 Design philosophy (intentionally distinct from Yuze-Li2026.github.io):
-  1. Mathematical & algorithmic editorial masthead artwork computed from real optimization contours,
-     exact gradient-descent iterates, and a geometric concept graph (no generic wireframe boxes).
-  2. GitHub-native 4-column provenance table highlighting primary courses & textbooks
-     (MIT 6.042J, MIT 18.06 Gilbert Strang, DivCon, Li Hang 2nd Ed., 39 primary papers/textbooks).
-  3. Compact 1-row 3-pillar visual preview triptych (Mathematics · Algorithms · Machine Learning).
+  1. Mathematical & algorithmic editorial masthead artwork (CS & AI) computed from real quadratic
+     loss contours, exact gradient-descent iterates, and a geometric concept graph.
+  2. GitHub-native 3-column provenance table highlighting primary courses & textbooks
+     (MIT 6.042J, MIT 18.06 Gilbert Strang, Algorithms & DS, Li Hang 2nd Ed., 39 primary papers).
+  3. Complete, auto-balanced Bento preview gallery showcasing ALL repositories (e.g. 5 -> 3 + 2,
+     6 -> 3 + 3, 7 -> 3 + 2 + 2) with zero orphan cards and no email clutter in the footer.
 
 Usage:
   python scripts/sync_profile.py                       # Regenerate from local curriculum.json
@@ -27,8 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Cache-busted filenames to bypass GitHub Camo CDN's stale asset cache
-HERO_LIGHT = "assets/hero-art-light-v2.svg"
-HERO_DARK = "assets/hero-art-dark-v2.svg"
+HERO_LIGHT = "assets/hero-art-light-v3.svg"
+HERO_DARK = "assets/hero-art-dark-v3.svg"
 
 AREA_LABELS = {
     "discrete-mathematics": "Discrete Math",
@@ -41,7 +42,7 @@ AREA_LABELS = {
 PROVENANCE_ROWS = {
     "discrete-mathematics": "**MIT 6.042J (Fall 2010)** — 25 lectures, 77 exercises, cheatsheet & Python verifiers",
     "linear-algebra-map": "**MIT 18.06 (Gilbert Strang)** — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures",
-    "algorithm-atlas": "**Algorithms & Data Structures** — 12 branches, 135 topics, offline Markdown notes & spaced repetition",
+    "algorithm-atlas": "**Algorithms & Data Structures** — 12 branches, 135 topics, offline notes & spaced repetition",
     "stat-learning-numpy": "**Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models, 59 plots & tests",
     "machine-learning-dojo": "**39 primary papers & textbooks** — 15 pure-NumPy units & in-browser Pyodide studio",
 }
@@ -54,12 +55,13 @@ LIVE_LABELS = {
     "machine-learning-dojo": "Studio",
 }
 
-# Three visually distinct pillars for the compact 1-row triptych: Math · Algorithms · Machine Learning
-TRIPTYCH_SLUGS = [
-    ("linear-algebra-map", "MIT 18.06 · Prerequisite DAG", "Workbench"),
-    ("algorithm-atlas", "Algorithm Atlas · 12-Branch Map", "Web App"),
-    ("machine-learning-dojo", "ML Dojo · Pyodide Studio", "Studio"),
-]
+GALLERY_CAPTIONS = {
+    "discrete-mathematics": "MIT 6.042J · Discrete Math",
+    "linear-algebra-map": "MIT 18.06 · Linear Algebra DAG",
+    "algorithm-atlas": "Algorithm Atlas · 12-Branch Map",
+    "stat-learning-numpy": "Li Hang · Statistical Learning (59 Plots)",
+    "machine-learning-dojo": "Machine Learning Dojo · Pyodide Studio",
+}
 
 
 def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
@@ -70,19 +72,17 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
         portal = json.loads(Path(source).read_text(encoding="utf-8"))
 
     prof = portal["profile"]
-    contacts = prof.get("contacts", {})
     combined = list(portal.get("studyBase", [])) + list(portal.get("projects", []))
     ordered_projects = sorted(combined, key=lambda x: x.get("order", 99))
     cur = {
         "owner": prof["handle"],
         "portalUrl": prof["portalUrl"],
-        "email": contacts.get("emailPrimary", "frederigjwilkinsegv104@gmail.com"),
-        "emailSecondary": contacts.get("emailSecondary", "2156219087@qq.com"),
         "repositories": [
             {
                 "name": p["id"],
                 "area": AREA_LABELS.get(p["id"], p.get("subTitle", p["category"])),
                 "symbol": p["symbol"],
+                "caption": GALLERY_CAPTIONS.get(p["id"], p["titleEn"]),
                 "liveUrl": p["live"],
                 "liveLabel": LIVE_LABELS.get(p["id"], p.get("liveLabelEn", "Live")),
                 "preview": p.get("preview", f"assets/previews/{p['id']}.jpg").lstrip("./"),
@@ -112,7 +112,6 @@ def _contour_path(cx: float, cy: float, rx: float, ry: float, angle_deg: float, 
 
 def _gradient_descent_path(cx: float, cy: float, angle_deg: float) -> list[tuple[float, float]]:
     """Compute genuine anisotropic gradient-descent iterates converging to (cx, cy)."""
-    # Quadratic L(u, v) = 0.5 * (a*u^2 + b*v^2) in rotated principal axes
     a, b = 0.24, 1.35
     u, v = -132.0, -56.0
     eta = 1.06
@@ -130,9 +129,8 @@ def _gradient_descent_path(cx: float, cy: float, angle_deg: float) -> list[tuple
 
 
 def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
-    """Bespoke Distill/MIT-Press inspired mathematical & algorithmic editorial hero plate."""
+    """Bespoke Distill/MIT-Press inspired CS & AI editorial hero plate."""
     width, height = 880, 196
-    portal_host = cfg["portalUrl"].replace("https://", "").rstrip("/")
 
     if dark:
         bg_l = "#131720"
@@ -169,13 +167,11 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
         rule_c = "#e4dfd4"
         glow_c = "#1b3b6f"
 
-    # Center of the optimization landscape in the right visual canvas
     cx, cy = 702.0, 104.0
     rot = -20.0
     gd_pts = _gradient_descent_path(cx, cy, rot)
     gd_poly = " ".join(f"{'M' if i == 0 else 'L'} {x:.1f} {y:.1f}" for i, (x, y) in enumerate(gd_pts))
 
-    # Geometric prerequisite graph / constellation in the right region
     nodes = [
         (526, 44, "∀", False),
         (586, 30, "λ", True),
@@ -192,7 +188,7 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
     ]
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Yuze Li — Mathematics, Algorithms and Machine Learning">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Yuze Li — CS &amp; AI Foundations in Code">',
         "  <defs>",
         '    <linearGradient id="plateBg" x1="0%" y1="0%" x2="100%" y2="100%">',
         f'      <stop offset="0%" stop-color="{bg_l}"/>',
@@ -220,7 +216,6 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
         '  <g clip-path="url(#plateClip)">',
         f'    <rect x="0" y="0" width="{width}" height="{height}" fill="url(#plateBg)"/>',
         "",
-        '    <!-- Architectural coordinate grid fading in toward the mathematical figure -->',
         '    <g mask="url(#rightMask)">',
     ]
 
@@ -229,10 +224,8 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
     for gy in range(20, height, 24):
         parts.append(f'      <line x1="320" y1="{gy}" x2="{width}" y2="{gy}" stroke="{grid}" stroke-width="0.8"/>')
 
-    # Soft glow centered on the optimum w*
     parts.append(f'      <ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="180" ry="110" fill="url(#minGlow)"/>')
 
-    # Exact rotated quadratic loss level-set contours
     contour_radii = [
         (28, 13, 0.45, 1.15),
         (56, 26, 0.36, 1.05),
@@ -245,7 +238,6 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
         d = _contour_path(cx, cy, rx, ry, rot)
         parts.append(f'      <path d="{d}" fill="none" stroke="{contour_base}" stroke-opacity="{op}" stroke-width="{sw}"/>')
 
-    # Subtle principal axes through w*
     th = math.radians(rot)
     ct, st = math.cos(th), math.sin(th)
     parts.append(
@@ -255,7 +247,6 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
         f'      <line x1="{cx + 95 * st:.1f}" y1="{cy - 95 * ct:.1f}" x2="{cx - 95 * st:.1f}" y2="{cy + 95 * ct:.1f}" stroke="{contour_base}" stroke-opacity="0.16" stroke-width="0.85" stroke-dasharray="3 4"/>'
     )
 
-    # Geometric prerequisite graph / DAG constellation
     for i, j in edges:
         x1, y1, _, _ = nodes[i]
         x2, y2, _, _ = nodes[j]
@@ -274,18 +265,15 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
         else:
             parts.append(f'      <circle cx="{x}" cy="{y}" r="3.2" fill="{node_fill}" stroke="{graph_edge}" stroke-width="1.1"/>')
 
-    # Exact gradient descent trajectory converging to w*
     parts.append(f'      <path d="{gd_poly}" fill="none" stroke="{gold}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
     for idx_pt, (px, py) in enumerate(gd_pts[:-1]):
         if idx_pt < 7:
             r_dot = 3.0 if idx_pt == 0 else 2.2
             parts.append(f'      <circle cx="{px:.1f}" cy="{py:.1f}" r="{r_dot}" fill="{gold}"/>')
 
-    # Optimum star/target marker w*
     parts.append(f'      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="9" fill="{gold_soft}"/>')
     parts.append(f'      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.6" fill="{gold}" stroke="{node_fill}" stroke-width="1.3"/>')
 
-    # Micro mathematical annotations (Distill.pub style)
     parts.append(
         f'      <text x="{cx + 12:.1f}" y="{cy + 4:.1f}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="{gold}">w*</text>'
     )
@@ -297,11 +285,10 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
     )
     parts.append("    </g>")
 
-    # Left editorial typography block
     parts += [
         "",
         "    <!-- Editorial Masthead Copy -->",
-        f'    <text x="34" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="{accent}">YUZE LI  ·  CS &amp; MACHINE LEARNING</text>',
+        f'    <text x="34" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.8" fill="{accent}">YUZE LI  ·  CS &amp; AI</text>',
         f'    <text x="34" y="84" font-family="Georgia, \'Times New Roman\', serif" font-size="29" font-weight="700" letter-spacing="-0.4" fill="{ink}">Foundations in Code</text>',
         f'    <text x="34" y="110" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="13.2" fill="{ink2}">First-principles study notes, interactive graphs &amp; pure-NumPy</text>',
         f'    <text x="34" y="129" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="13.2" fill="{ink2}">implementations grounded in primary textbooks and courses.</text>',
@@ -316,21 +303,33 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
     return svg
 
 
+def _partition_rows(n: int) -> list[int]:
+    """Partition n items into balanced rows of 3 and 2 (never leaving a lonely 1-item row)."""
+    if n <= 3:
+        return [n] if n > 0 else []
+    if n == 4:
+        return [2, 2]
+    rem = n % 3
+    if rem == 0:
+        return [3] * (n // 3)
+    if rem == 2:
+        return [3] * (n // 3) + [2]
+    # rem == 1 (e.g. 7 -> [3, 2, 2], 10 -> [3, 3, 2, 2])
+    return [3] * (n // 3 - 1) + [2, 2]
+
+
 def generate_readme(cfg: dict) -> str:
     owner = cfg["owner"]
     portal = cfg["portalUrl"]
     portal_host = portal.replace("https://", "").rstrip("/")
-    email_primary = cfg.get("email", "frederigjwilkinsegv104@gmail.com")
-    email_secondary = cfg.get("emailSecondary", "2156219087@qq.com")
     repos = cfg["repositories"]
-    by_name = {r["name"]: r for r in repos}
 
     lines = [
         '<p align="center">',
         f'  <a href="{portal}">',
         "    <picture>",
         f'      <source media="(prefers-color-scheme: dark)" srcset="{HERO_DARK}" />',
-        f'      <img src="{HERO_LIGHT}" alt="Yuze Li — Foundations in Code" width="100%" />',
+        f'      <img src="{HERO_LIGHT}" alt="Yuze Li — CS & AI Foundations in Code" width="100%" />',
         "    </picture>",
         "  </a>",
         "</p>",
@@ -347,26 +346,26 @@ def generate_readme(cfg: dict) -> str:
             f"| [`{r['name']}`]({repo_url}) | {prov} | [{label}&nbsp;↗]({r['liveUrl']}) |"
         )
 
-    # Compact 1-row 3-pillar visual strip (Mathematics · Algorithms · Machine Learning)
-    triptych_items = []
-    for slug, caption, live_lbl in TRIPTYCH_SLUGS:
-        if slug in by_name:
-            triptych_items.append((by_name[slug], caption, live_lbl))
-
-    if triptych_items:
+    # Complete, balanced Bento visual gallery covering ALL repositories (e.g., 5 -> 3-up + 2-up)
+    idx = 0
+    for row_size in _partition_rows(len(repos)):
+        row_items = repos[idx : idx + row_size]
+        idx += row_size
+        col_w = "50%" if row_size == 2 else ("33%" if row_size == 3 else "100%")
         lines += [
             "",
             "<table>",
             "  <tr>",
         ]
-        for r, caption, live_lbl in triptych_items:
+        for r in row_items:
             preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
+            caption = r.get("caption") or GALLERY_CAPTIONS.get(r["name"], r["name"])
             alt = html.escape(caption)
             lines += [
-                '    <td width="33%" align="center" valign="top">',
+                f'    <td width="{col_w}" align="center" valign="top">',
                 f'      <a href="{r["liveUrl"]}"><img src="{preview}" alt="{alt}" width="100%" /></a>',
                 "      <br />",
-                f'      <sub><a href="{r["liveUrl"]}"><strong>{html.escape(caption)}</strong> ↗</a></sub>',
+                f'      <sub><a href="{r["liveUrl"]}"><strong>{html.escape(caption)}</strong>&nbsp;↗</a></sub>',
                 "    </td>",
             ]
         lines += [
@@ -377,7 +376,7 @@ def generate_readme(cfg: dict) -> str:
     lines += [
         "",
         '<p align="right">',
-        f'  <sub><a href="{portal}">{portal_host}</a> &nbsp;·&nbsp; <a href="mailto:{email_primary}">Gmail</a> &nbsp;·&nbsp; <a href="mailto:{email_secondary}">QQ Mail</a></sub>',
+        f'  <sub><a href="{portal}">{portal_host}&nbsp;↗</a></sub>',
         "</p>",
         "",
     ]
@@ -417,13 +416,13 @@ def main() -> int:
             if not path.exists() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != expected:
                 print(f"[ERROR] {path.relative_to(ROOT)} out of sync", file=sys.stderr)
                 return 1
-        print(f"[OK] Profile README, preview assets & mathematical hero SVGs synced ({len(cfg['repositories'])} repos)")
+        print(f"[OK] Profile README, preview assets & CS & AI hero SVGs synced ({len(cfg['repositories'])} repos)")
         return 0
 
     for path, content in targets:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"[sync] Updated README.md & mathematical hero SVGs ({len(cfg['repositories'])} repos)")
+    print(f"[sync] Updated README.md & CS & AI hero SVGs ({len(cfg['repositories'])} repos)")
     return 0
 
 
