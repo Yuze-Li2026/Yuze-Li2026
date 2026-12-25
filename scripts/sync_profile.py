@@ -351,7 +351,7 @@ def generate_readme(cfg: dict) -> str:
     for row_size in _partition_rows(len(repos)):
         row_items = repos[idx : idx + row_size]
         idx += row_size
-        col_w = "50%" if row_size == 2 else ("33%" if row_size == 3 else "100%")
+        col_w = "430" if row_size == 2 else ("33%" if row_size == 3 else "860")
         lines += [
             "",
             "<table>",
@@ -361,7 +361,7 @@ def generate_readme(cfg: dict) -> str:
             preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
             caption = r.get("caption") or GALLERY_CAPTIONS.get(r["name"], r["name"])
             alt = html.escape(caption)
-            # Keep thumbnail scale visually balanced across 3-up (258px) and 2-up (292px) rows
+            # Keep thumbnail scale visually balanced across 3-up (255px) and 2-up (292px) rows while staying 846px flush
             img_w = "292" if row_size == 2 else "100%"
             lines += [
                 f'    <td width="{col_w}" align="center" valign="top">',
