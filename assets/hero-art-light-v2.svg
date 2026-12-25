@@ -120,7 +120,7 @@
     <text x="34" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.2" fill="#52525b">First-principles study notes, interactive graphs &amp; pure-NumPy</text>
     <text x="34" y="129" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.2" fill="#52525b">implementations grounded in primary textbooks and courses.</text>
     <line x1="34" y1="149" x2="438" y2="149" stroke="#e4dfd4" stroke-width="1"/>
-    <text x="34" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#78716c">MIT 6.042J  ·  MIT 18.06  ·  DivCon  ·  Li Hang  ·  39 Papers</text>
+    <text x="34" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#78716c">MIT 6.042J  ·  MIT 18.06  ·  DSA Atlas  ·  Li Hang  ·  39 Papers</text>
   </g>
   <rect x="0.5" y="0.5" width="879" height="195" rx="10" fill="none" stroke="#e0dbd0" stroke-width="1"/>
 </svg>

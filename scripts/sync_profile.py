@@ -27,8 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Cache-busted filenames to bypass GitHub Camo CDN's stale asset cache
-HERO_LIGHT = "assets/hero-art-light.svg"
-HERO_DARK = "assets/hero-art-dark.svg"
+HERO_LIGHT = "assets/hero-art-light-v2.svg"
+HERO_DARK = "assets/hero-art-dark-v2.svg"
 
 AREA_LABELS = {
     "discrete-mathematics": "Discrete Math",
@@ -41,7 +41,7 @@ AREA_LABELS = {
 PROVENANCE_ROWS = {
     "discrete-mathematics": "**MIT 6.042J (Fall 2010)** — 25 lectures, 77 exercises, cheatsheet & Python verifiers",
     "linear-algebra-map": "**MIT 18.06 (Gilbert Strang)** — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures",
-    "algorithm-atlas": "**DivCon** — 12 branches, 135 DSA topics, offline Markdown notes & spaced repetition",
+    "algorithm-atlas": "**Algorithms & Data Structures** — 12 branches, 135 topics, offline Markdown notes & spaced repetition",
     "stat-learning-numpy": "**Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models, 59 plots & tests",
     "machine-learning-dojo": "**39 primary papers & textbooks** — 15 pure-NumPy units & in-browser Pyodide studio",
 }
@@ -57,7 +57,7 @@ LIVE_LABELS = {
 # Three visually distinct pillars for the compact 1-row triptych: Math · Algorithms · Machine Learning
 TRIPTYCH_SLUGS = [
     ("linear-algebra-map", "MIT 18.06 · Prerequisite DAG", "Workbench"),
-    ("algorithm-atlas", "DivCon · 12-Branch Atlas", "Web App"),
+    ("algorithm-atlas", "Algorithm Atlas · 12-Branch Map", "Web App"),
     ("machine-learning-dojo", "ML Dojo · Pyodide Studio", "Studio"),
 ]
 
@@ -306,7 +306,7 @@ def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
         f'    <text x="34" y="110" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="13.2" fill="{ink2}">First-principles study notes, interactive graphs &amp; pure-NumPy</text>',
         f'    <text x="34" y="129" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="13.2" fill="{ink2}">implementations grounded in primary textbooks and courses.</text>',
         f'    <line x1="34" y1="149" x2="438" y2="149" stroke="{rule_c}" stroke-width="1"/>',
-        f'    <text x="34" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="{ink3}">MIT 6.042J  ·  MIT 18.06  ·  DivCon  ·  Li Hang  ·  39 Papers</text>',
+        f'    <text x="34" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="{ink3}">MIT 6.042J  ·  MIT 18.06  ·  DSA Atlas  ·  Li Hang  ·  39 Papers</text>',
         "  </g>",
         f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="none" stroke="{border}" stroke-width="1"/>',
         "</svg>\n",
