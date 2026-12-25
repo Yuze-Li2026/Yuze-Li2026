@@ -1,71 +1,36 @@
 <p align="center">
   <a href="https://yuze-li2026.github.io/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark-v2.svg" />
-      <img src="assets/banner-light-v2.svg" alt="CS and Machine Learning Foundations" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-art-dark.svg" />
+      <img src="assets/hero-art-light.svg" alt="Yuze Li — Foundations in Code" width="100%" />
     </picture>
   </a>
 </p>
 
+| Repository | Primary Source & Scope | Live |
+| :--- | :--- | :---: |
+| [`discrete-mathematics`](https://github.com/Yuze-Li2026/discrete-mathematics) | **MIT 6.042J (Fall 2010)** — 25 lectures, 77 exercises, cheatsheet & Python verifiers | [Reader&nbsp;↗](https://yuze-li2026.github.io/discrete-mathematics/) |
+| [`linear-algebra-map`](https://github.com/Yuze-Li2026/linear-algebra-map) | **MIT 18.06 (Gilbert Strang)** — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures | [Workbench&nbsp;↗](https://yuze-li2026.github.io/linear-algebra-map/) |
+| [`algorithm-atlas`](https://github.com/Yuze-Li2026/algorithm-atlas) | **DivCon** — 12 branches, 135 DSA topics, offline Markdown notes & spaced repetition | [Web&nbsp;App&nbsp;↗](https://yuze-li2026.github.io/algorithm-atlas/) |
+| [`stat-learning-numpy`](https://github.com/Yuze-Li2026/stat-learning-numpy) | **Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models, 59 plots & tests | [Atlas&nbsp;↗](https://yuze-li2026.github.io/stat-learning-numpy/) |
+| [`machine-learning-dojo`](https://github.com/Yuze-Li2026/machine-learning-dojo) | **39 primary papers & textbooks** — 15 pure-NumPy units & in-browser Pyodide studio | [Studio&nbsp;↗](https://yuze-li2026.github.io/machine-learning-dojo/) |
+
 <table>
   <tr>
-    <td width="230" valign="middle">
-      <a href="https://yuze-li2026.github.io/discrete-mathematics/"><img src="assets/previews/discrete-mathematics.jpg" alt="Discrete Mathematics preview" width="210" /></a>
+    <td width="33%" align="center" valign="top">
+      <a href="https://yuze-li2026.github.io/linear-algebra-map/"><img src="assets/previews/linear-algebra-map.jpg" alt="MIT 18.06 · Prerequisite DAG" width="100%" /></a>
+      <br />
+      <sub><a href="https://yuze-li2026.github.io/linear-algebra-map/"><strong>MIT 18.06 · Prerequisite DAG</strong> ↗</a></sub>
     </td>
-    <td width="640" valign="middle">
-      <strong><a href="https://github.com/Yuze-Li2026/discrete-mathematics">Discrete Mathematics</a></strong> &nbsp;·&nbsp; <a href="https://yuze-li2026.github.io/discrete-mathematics/">Reader ↗</a>
+    <td width="33%" align="center" valign="top">
+      <a href="https://yuze-li2026.github.io/algorithm-atlas/"><img src="assets/previews/algorithm-atlas.jpg" alt="DivCon · 12-Branch Atlas" width="100%" /></a>
       <br />
-      <sub>25 study lectures, 77 exercises, theorem cheatsheet & Python verifiers.</sub>
-      <br />
-      <sub><code>discrete-mathematics</code> &nbsp;·&nbsp; <code>25 Lectures</code></sub>
+      <sub><a href="https://yuze-li2026.github.io/algorithm-atlas/"><strong>DivCon · 12-Branch Atlas</strong> ↗</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td width="230" valign="middle">
-      <a href="https://yuze-li2026.github.io/linear-algebra-map/"><img src="assets/previews/linear-algebra-map.jpg" alt="Linear Algebra preview" width="210" /></a>
-    </td>
-    <td width="640" valign="middle">
-      <strong><a href="https://github.com/Yuze-Li2026/linear-algebra-map">Linear Algebra</a></strong> &nbsp;·&nbsp; <a href="https://yuze-li2026.github.io/linear-algebra-map/">Workbench ↗</a>
+    <td width="33%" align="center" valign="top">
+      <a href="https://yuze-li2026.github.io/machine-learning-dojo/"><img src="assets/previews/machine-learning-dojo.jpg" alt="ML Dojo · Pyodide Studio" width="100%" /></a>
       <br />
-      <sub>30 concept notes, 66-edge prerequisite DAG & 35 lecture indices.</sub>
-      <br />
-      <sub><code>linear-algebra-map</code> &nbsp;·&nbsp; <code>30 Concepts</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="230" valign="middle">
-      <a href="https://yuze-li2026.github.io/algorithm-atlas/"><img src="assets/previews/algorithm-atlas.jpg" alt="Algorithm Atlas (DivCon) preview" width="210" /></a>
-    </td>
-    <td width="640" valign="middle">
-      <strong><a href="https://github.com/Yuze-Li2026/algorithm-atlas">Algorithm Atlas (DivCon)</a></strong> &nbsp;·&nbsp; <a href="https://yuze-li2026.github.io/algorithm-atlas/">Web App ↗</a>
-      <br />
-      <sub>12 branches and 135 DSA topics with offline Markdown notes & spaced repetition.</sub>
-      <br />
-      <sub><code>algorithm-atlas</code> &nbsp;·&nbsp; <code>135 Topics</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="230" valign="middle">
-      <a href="https://yuze-li2026.github.io/stat-learning-numpy/"><img src="assets/previews/stat-learning-numpy.jpg" alt="Statistical Learning (NumPy) preview" width="210" /></a>
-    </td>
-    <td width="640" valign="middle">
-      <strong><a href="https://github.com/Yuze-Li2026/stat-learning-numpy">Statistical Learning (NumPy)</a></strong> &nbsp;·&nbsp; <a href="https://yuze-li2026.github.io/stat-learning-numpy/">Atlas ↗</a>
-      <br />
-      <sub>19 classic models implemented from scratch in pure NumPy, with derivations, 59 plots & tests.</sub>
-      <br />
-      <sub><code>stat-learning-numpy</code> &nbsp;·&nbsp; <code>19 Models</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="230" valign="middle">
-      <a href="https://yuze-li2026.github.io/machine-learning-dojo/"><img src="assets/previews/machine-learning-dojo.jpg" alt="Machine Learning Dojo preview" width="210" /></a>
-    </td>
-    <td width="640" valign="middle">
-      <strong><a href="https://github.com/Yuze-Li2026/machine-learning-dojo">Machine Learning Dojo</a></strong> &nbsp;·&nbsp; <a href="https://yuze-li2026.github.io/machine-learning-dojo/">Studio ↗</a>
-      <br />
-      <sub>15 pure-NumPy units from linear regression to Micro-GPT in a Pyodide studio.</sub>
-      <br />
-      <sub><code>machine-learning-dojo</code> &nbsp;·&nbsp; <code>15 Units</code></sub>
+      <sub><a href="https://yuze-li2026.github.io/machine-learning-dojo/"><strong>ML Dojo · Pyodide Studio</strong> ↗</a></sub>
     </td>
   </tr>
 </table>

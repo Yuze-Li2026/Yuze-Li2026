@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Editorial generator for Yuze-Li2026 GitHub Profile README & light/dark banner SVGs.
+"""Editorial generator for Yuze-Li2026 GitHub Profile README & bespoke mathematical hero artwork SVGs.
+
+Design philosophy (intentionally distinct from Yuze-Li2026.github.io):
+  1. Mathematical & algorithmic editorial masthead artwork computed from real optimization contours,
+     exact gradient-descent iterates, and a geometric concept graph (no generic wireframe boxes).
+  2. GitHub-native 4-column provenance table highlighting primary courses & textbooks
+     (MIT 6.042J, MIT 18.06 Gilbert Strang, DivCon, Li Hang 2nd Ed., 39 primary papers/textbooks).
+  3. Compact 1-row 3-pillar visual preview triptych (Mathematics · Algorithms · Machine Learning).
 
 Usage:
   python scripts/sync_profile.py                       # Regenerate from local curriculum.json
@@ -20,23 +27,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Cache-busted filenames to bypass GitHub Camo CDN's stale asset cache
-BANNER_LIGHT = "assets/banner-light-v2.svg"
-BANNER_DARK = "assets/banner-dark-v2.svg"
+HERO_LIGHT = "assets/hero-art-light.svg"
+HERO_DARK = "assets/hero-art-dark.svg"
 
-SHORT_FOCUS = {
-    "discrete-mathematics": "25 study lectures, 77 exercises, theorem cheatsheet & Python verifiers.",
-    "linear-algebra-map": "30 concept notes, 66-edge prerequisite DAG & 35 lecture indices.",
-    "algorithm-atlas": "12 branches and 135 DSA topics with offline Markdown notes & spaced repetition.",
-    "stat-learning-numpy": "19 classic models implemented from scratch in pure NumPy, with derivations, 59 plots & tests.",
-    "machine-learning-dojo": "15 pure-NumPy units from linear regression to Micro-GPT in a Pyodide studio.",
+AREA_LABELS = {
+    "discrete-mathematics": "Discrete Math",
+    "linear-algebra-map": "Linear Algebra",
+    "algorithm-atlas": "Algorithms & DS",
+    "stat-learning-numpy": "Statistical ML",
+    "machine-learning-dojo": "ML → Micro-GPT",
 }
 
-DISPLAY_TITLES = {
-    "discrete-mathematics": "Discrete Mathematics",
-    "linear-algebra-map": "Linear Algebra",
-    "algorithm-atlas": "Algorithm Atlas (DivCon)",
-    "stat-learning-numpy": "Statistical Learning (NumPy)",
-    "machine-learning-dojo": "Machine Learning Dojo",
+PROVENANCE_ROWS = {
+    "discrete-mathematics": "**MIT 6.042J (Fall 2010)** — 25 lectures, 77 exercises, cheatsheet & Python verifiers",
+    "linear-algebra-map": "**MIT 18.06 (Gilbert Strang)** — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures",
+    "algorithm-atlas": "**DivCon** — 12 branches, 135 DSA topics, offline Markdown notes & spaced repetition",
+    "stat-learning-numpy": "**Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models, 59 plots & tests",
+    "machine-learning-dojo": "**39 primary papers & textbooks** — 15 pure-NumPy units & in-browser Pyodide studio",
 }
 
 LIVE_LABELS = {
@@ -47,29 +54,12 @@ LIVE_LABELS = {
     "machine-learning-dojo": "Studio",
 }
 
-CARD_METRICS = {
-    "discrete-mathematics": "25 Lectures",
-    "linear-algebra-map": "30 Concepts",
-    "algorithm-atlas": "135 Topics",
-    "stat-learning-numpy": "19 Models",
-    "machine-learning-dojo": "15 Units",
-}
-
-CARD_TITLES = {
-    "discrete-mathematics": "Discrete Math",
-    "linear-algebra-map": "Linear Algebra",
-    "algorithm-atlas": "Algorithm Atlas",
-    "stat-learning-numpy": "Stat Learning",
-    "machine-learning-dojo": "ML Dojo",
-}
-
-CARD_SUBS = {
-    "discrete-mathematics": "Proofs & Graphs",
-    "linear-algebra-map": "Concept DAG",
-    "algorithm-atlas": "DSA & Notes",
-    "stat-learning-numpy": "Pure NumPy",
-    "machine-learning-dojo": "ML → Micro-GPT",
-}
+# Three visually distinct pillars for the compact 1-row triptych: Math · Algorithms · Machine Learning
+TRIPTYCH_SLUGS = [
+    ("linear-algebra-map", "MIT 18.06 · Prerequisite DAG", "Workbench"),
+    ("algorithm-atlas", "DivCon · 12-Branch Atlas", "Web App"),
+    ("machine-learning-dojo", "ML Dojo · Pyodide Studio", "Studio"),
+]
 
 
 def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
@@ -91,16 +81,12 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
         "repositories": [
             {
                 "name": p["id"],
-                "displayTitle": DISPLAY_TITLES.get(p["id"], p["titleEn"]),
+                "area": AREA_LABELS.get(p["id"], p.get("subTitle", p["category"])),
                 "symbol": p["symbol"],
-                "shortTitle": CARD_TITLES.get(p["id"], p.get("shortTitle", p["titleEn"])),
-                "subTitle": CARD_SUBS.get(p["id"], p.get("subTitle", p["category"])),
-                "metric": CARD_METRICS.get(p["id"], p.get("metricShort", "")),
                 "liveUrl": p["live"],
                 "liveLabel": LIVE_LABELS.get(p["id"], p.get("liveLabelEn", "Live")),
-                "accent": p.get("accent", "#1b3b6f"),
                 "preview": p.get("preview", f"assets/previews/{p['id']}.jpg").lstrip("./"),
-                "focus": SHORT_FOCUS.get(p["id"], p["summaryEn"]),
+                "provenance": PROVENANCE_ROWS.get(p["id"], p["summaryEn"]),
             }
             for p in ordered_projects
         ],
@@ -109,159 +95,225 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
     return cur
 
 
-def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
-    repos = cfg["repositories"]
-    n = len(repos)
-    cols = min(5, max(1, n))
-    rows = math.ceil(n / cols)
+def _contour_path(cx: float, cy: float, rx: float, ry: float, angle_deg: float, steps: int = 72) -> str:
+    """Rotated ellipse path for an exact quadratic loss level set."""
+    th = math.radians(angle_deg)
+    ct, st = math.cos(th), math.sin(th)
+    pts = []
+    for i in range(steps + 1):
+        t = 2.0 * math.pi * i / steps
+        lx = rx * math.cos(t)
+        ly = ry * math.sin(t)
+        x = cx + lx * ct - ly * st
+        y = cy + lx * st + ly * ct
+        pts.append(f"{'M' if i == 0 else 'L'} {x:.1f} {y:.1f}")
+    return " ".join(pts) + " Z"
 
-    if dark:
-        card_top = "#161b22"
-        card_bot = "#10141a"
-        card_stroke = "#2b323d"
-        top_glow = "#7ea8e8"
-        accent = "#7ea8e8"
-        glyph_bg = "rgba(126, 168, 232, 0.10)"
-        glyph_stroke = "rgba(126, 168, 232, 0.25)"
-        ink = "#f0f3f6"
-        ink2 = "#9da5b4"
-        ink3 = "#737d8c"
-        rule_c = "#262d38"
-        arrow_c = "#4c586b"
-    else:
-        card_top = "#ffffff"
-        card_bot = "#f8f7f3"
-        card_stroke = "#dfd9ce"
-        top_glow = "#1b3b6f"
-        accent = "#1b3b6f"
-        glyph_bg = "rgba(27, 59, 111, 0.06)"
-        glyph_stroke = "rgba(27, 59, 111, 0.18)"
-        ink = "#18181b"
-        ink2 = "#57534e"
-        ink3 = "#78716c"
-        rule_c = "#e5e0d5"
-        arrow_c = "#a39e93"
 
-    width = 880
-    pad_x = 2
-    gap_x = 16
-    header_h = 32
-    card_h = 112
-    gap_y = 14
-    pad_bottom = 4
-    card_w = (width - 2 * pad_x - (cols - 1) * gap_x) / cols
-    height = int(header_h + rows * card_h + (rows - 1) * gap_y + pad_bottom)
+def _gradient_descent_path(cx: float, cy: float, angle_deg: float) -> list[tuple[float, float]]:
+    """Compute genuine anisotropic gradient-descent iterates converging to (cx, cy)."""
+    # Quadratic L(u, v) = 0.5 * (a*u^2 + b*v^2) in rotated principal axes
+    a, b = 0.24, 1.35
+    u, v = -132.0, -56.0
+    eta = 1.06
+    th = math.radians(angle_deg)
+    ct, st = math.cos(th), math.sin(th)
+    pts = []
+    for _ in range(14):
+        x = cx + u * ct - v * st
+        y = cy + u * st + v * ct
+        pts.append((x, y))
+        u = u - eta * a * u
+        v = v - eta * b * v
+    pts.append((cx, cy))
+    return pts
 
+
+def generate_hero_art_svg(cfg: dict, dark: bool = False) -> str:
+    """Bespoke Distill/MIT-Press inspired mathematical & algorithmic editorial hero plate."""
+    width, height = 880, 196
     portal_host = cfg["portalUrl"].replace("https://", "").rstrip("/")
 
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="CS and Machine Learning Foundations">',
-        "  <defs>",
-        '    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">',
-        f'      <stop offset="0%" stop-color="{card_top}"/>',
-        f'      <stop offset="100%" stop-color="{card_bot}"/>',
-        "    </linearGradient>",
-        '    <linearGradient id="topHighlight" x1="0%" y1="0%" x2="100%" y2="0%">',
-        f'      <stop offset="0%" stop-color="{top_glow}" stop-opacity="0"/>',
-        f'      <stop offset="50%" stop-color="{top_glow}" stop-opacity="0.6"/>',
-        f'      <stop offset="100%" stop-color="{top_glow}" stop-opacity="0"/>',
-        "    </linearGradient>",
-        '    <linearGradient id="hairline" x1="0%" y1="0%" x2="100%" y2="0%">',
-        f'      <stop offset="0%" stop-color="{rule_c}" stop-opacity="0.25"/>',
-        f'      <stop offset="15%" stop-color="{rule_c}" stop-opacity="1"/>',
-        f'      <stop offset="85%" stop-color="{rule_c}" stop-opacity="1"/>',
-        f'      <stop offset="100%" stop-color="{rule_c}" stop-opacity="0.25"/>',
-        "    </linearGradient>",
-        '    <marker id="chev" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">',
-        f'      <path d="M 1 1.2 L 6.2 4 L 1 6.8" fill="none" stroke="{arrow_c}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>',
-        "    </marker>",
-        "  </defs>",
-        "",
-        "  <!-- Editorial Header -->",
-        f'  <text x="{pad_x}" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="{ink3}">FOUNDATIONS  ·  MATHEMATICS → ALGORITHMS → MACHINE LEARNING</text>',
-        f'  <text x="{width - pad_x}" y="14" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="{accent}">{html.escape(portal_host)}</text>',
-        f'  <line x1="{pad_x}" y1="22" x2="{width - pad_x}" y2="22" stroke="url(#hairline)" stroke-width="1"/>',
+    if dark:
+        bg_l = "#131720"
+        bg_r = "#0f131b"
+        border = "#28303e"
+        grid = "#1d2432"
+        ink = "#f0f3f7"
+        ink2 = "#9da7b8"
+        ink3 = "#6d788b"
+        accent = "#7ea8e8"
+        accent_soft = "rgba(126, 168, 232, 0.14)"
+        gold = "#e5b869"
+        gold_soft = "rgba(229, 184, 105, 0.20)"
+        contour_base = "#7ea8e8"
+        graph_edge = "#3d4d68"
+        node_fill = "#131720"
+        rule_c = "#262e3d"
+        glow_c = "#7ea8e8"
+    else:
+        bg_l = "#fdfcf9"
+        bg_r = "#f5f3ec"
+        border = "#e0dbd0"
+        grid = "#eae6dc"
+        ink = "#18181b"
+        ink2 = "#52525b"
+        ink3 = "#78716c"
+        accent = "#1b3b6f"
+        accent_soft = "rgba(27, 59, 111, 0.09)"
+        gold = "#b45309"
+        gold_soft = "rgba(180, 83, 9, 0.14)"
+        contour_base = "#1b3b6f"
+        graph_edge = "#a9b7cd"
+        node_fill = "#ffffff"
+        rule_c = "#e4dfd4"
+        glow_c = "#1b3b6f"
+
+    # Center of the optimization landscape in the right visual canvas
+    cx, cy = 702.0, 104.0
+    rot = -20.0
+    gd_pts = _gradient_descent_path(cx, cy, rot)
+    gd_poly = " ".join(f"{'M' if i == 0 else 'L'} {x:.1f} {y:.1f}" for i, (x, y) in enumerate(gd_pts))
+
+    # Geometric prerequisite graph / constellation in the right region
+    nodes = [
+        (526, 44, "∀", False),
+        (586, 30, "λ", True),
+        (542, 116, "Ω", False),
+        (606, 158, "Σ", False),
+        (658, 42, "", False),
+        (782, 46, "", False),
+        (832, 92, "", False),
+        (774, 158, "", False),
+        (828, 152, "∂", True),
+    ]
+    edges = [
+        (0, 1), (0, 2), (1, 2), (1, 4), (2, 3), (4, 5), (5, 6), (6, 8), (3, 7), (7, 8), (4, 7),
     ]
 
-    for idx, r in enumerate(repos):
-        row = idx // cols
-        col = idx % cols
-        x = pad_x + col * (card_w + gap_x)
-        y = header_h + row * (card_h + gap_y)
-        num = f"{idx + 1:02d}"
-        title = CARD_TITLES.get(r["name"], r["shortTitle"])
-        sub = CARD_SUBS.get(r["name"], r["subTitle"])
-        metric = CARD_METRICS.get(r["name"], r.get("metric", ""))
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Yuze Li — Mathematics, Algorithms and Machine Learning">',
+        "  <defs>",
+        '    <linearGradient id="plateBg" x1="0%" y1="0%" x2="100%" y2="100%">',
+        f'      <stop offset="0%" stop-color="{bg_l}"/>',
+        f'      <stop offset="100%" stop-color="{bg_r}"/>',
+        "    </linearGradient>",
+        '    <radialGradient id="minGlow" cx="50%" cy="50%" r="50%">',
+        f'      <stop offset="0%" stop-color="{glow_c}" stop-opacity="0.22"/>',
+        f'      <stop offset="65%" stop-color="{glow_c}" stop-opacity="0.05"/>',
+        f'      <stop offset="100%" stop-color="{glow_c}" stop-opacity="0"/>',
+        "    </radialGradient>",
+        '    <linearGradient id="fadeGrid" x1="0%" y1="0%" x2="100%" y2="0%">',
+        '      <stop offset="0%" stop-color="white" stop-opacity="0"/>',
+        '      <stop offset="32%" stop-color="white" stop-opacity="0.22"/>',
+        '      <stop offset="60%" stop-color="white" stop-opacity="1"/>',
+        '      <stop offset="100%" stop-color="white" stop-opacity="0.95"/>',
+        "    </linearGradient>",
+        '    <mask id="rightMask">',
+        f'      <rect x="0" y="0" width="{width}" height="{height}" fill="url(#fadeGrid)"/>',
+        "    </mask>",
+        '    <clipPath id="plateClip">',
+        f'      <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10"/>',
+        "    </clipPath>",
+        "  </defs>",
+        "",
+        '  <g clip-path="url(#plateClip)">',
+        f'    <rect x="0" y="0" width="{width}" height="{height}" fill="url(#plateBg)"/>',
+        "",
+        '    <!-- Architectural coordinate grid fading in toward the mathematical figure -->',
+        '    <g mask="url(#rightMask)">',
+    ]
 
-        parts.append(f'  <g transform="translate({x:.1f}, {y:.1f})">')
-        parts.append(
-            f'    <rect x="0.5" y="0.5" width="{card_w - 1:.1f}" height="{card_h - 1}" rx="8" fill="url(#cardBg)" stroke="{card_stroke}" stroke-width="1"/>'
-        )
-        parts.append(
-            f'    <line x1="14" y1="1" x2="{card_w - 14:.1f}" y2="1" stroke="url(#topHighlight)" stroke-width="1.3" stroke-linecap="round"/>'
-        )
-        parts.append(
-            f'    <rect x="12" y="11" width="24" height="24" rx="6" fill="{glyph_bg}" stroke="{glyph_stroke}" stroke-width="1"/>'
-        )
-        parts.append(
-            f'    <text x="24" y="28.5" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="14.5" font-weight="700" fill="{accent}">{html.escape(r["symbol"])}</text>'
-        )
-        parts.append(
-            f'    <text x="{card_w - 12:.1f}" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{ink3}">{num}</text>'
-        )
-        parts.append(
-            f'    <text x="12" y="57" font-family="Georgia, \'Times New Roman\', serif" font-size="14.5" font-weight="700" fill="{ink}">{html.escape(title)}</text>'
-        )
-        parts.append(
-            f'    <text x="12" y="75" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="11.5" fill="{ink2}">{html.escape(sub)}</text>'
-        )
-        parts.append(
-            f'    <line x1="12" y1="87" x2="{card_w - 12:.1f}" y2="87" stroke="{rule_c}" stroke-width="0.9"/>'
-        )
-        parts.append(
-            f'    <text x="12" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{ink3}">{html.escape(metric)}</text>'
-        )
-        parts.append("  </g>")
+    for gx in range(320, width, 24):
+        parts.append(f'      <line x1="{gx}" y1="0" x2="{gx}" y2="{height}" stroke="{grid}" stroke-width="0.8"/>')
+    for gy in range(20, height, 24):
+        parts.append(f'      <line x1="320" y1="{gy}" x2="{width}" y2="{gy}" stroke="{grid}" stroke-width="0.8"/>')
 
-        if col < cols - 1 and idx < n - 1:
-            ax1 = x + card_w + 2.5
-            ax2 = x + card_w + gap_x - 2.5
-            ay = y + card_h / 2
+    # Soft glow centered on the optimum w*
+    parts.append(f'      <ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="180" ry="110" fill="url(#minGlow)"/>')
+
+    # Exact rotated quadratic loss level-set contours
+    contour_radii = [
+        (28, 13, 0.45, 1.15),
+        (56, 26, 0.36, 1.05),
+        (88, 41, 0.27, 0.95),
+        (124, 58, 0.20, 0.9),
+        (164, 77, 0.14, 0.85),
+        (208, 98, 0.09, 0.8),
+    ]
+    for rx, ry, op, sw in contour_radii:
+        d = _contour_path(cx, cy, rx, ry, rot)
+        parts.append(f'      <path d="{d}" fill="none" stroke="{contour_base}" stroke-opacity="{op}" stroke-width="{sw}"/>')
+
+    # Subtle principal axes through w*
+    th = math.radians(rot)
+    ct, st = math.cos(th), math.sin(th)
+    parts.append(
+        f'      <line x1="{cx - 195 * ct:.1f}" y1="{cy - 195 * st:.1f}" x2="{cx + 165 * ct:.1f}" y2="{cy + 165 * st:.1f}" stroke="{contour_base}" stroke-opacity="0.16" stroke-width="0.85" stroke-dasharray="3 4"/>'
+    )
+    parts.append(
+        f'      <line x1="{cx + 95 * st:.1f}" y1="{cy - 95 * ct:.1f}" x2="{cx - 95 * st:.1f}" y2="{cy + 95 * ct:.1f}" stroke="{contour_base}" stroke-opacity="0.16" stroke-width="0.85" stroke-dasharray="3 4"/>'
+    )
+
+    # Geometric prerequisite graph / DAG constellation
+    for i, j in edges:
+        x1, y1, _, _ = nodes[i]
+        x2, y2, _, _ = nodes[j]
+        parts.append(f'      <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{graph_edge}" stroke-opacity="0.52" stroke-width="0.95"/>')
+
+    for x, y, sym, hi in nodes:
+        if sym:
+            r_out = 12 if hi else 10.5
+            sc = accent if hi else graph_edge
+            fc = accent_soft if hi else node_fill
+            parts.append(f'      <circle cx="{x}" cy="{y}" r="{r_out}" fill="{node_fill}" stroke="{sc}" stroke-width="1.1"/>')
+            parts.append(f'      <circle cx="{x}" cy="{y}" r="{r_out}" fill="{fc}"/>')
             parts.append(
-                f'  <line x1="{ax1:.1f}" y1="{ay:.1f}" x2="{ax2:.1f}" y2="{ay:.1f}" stroke="{arrow_c}" stroke-width="1.15" marker-end="url(#chev)"/>'
+                f'      <text x="{x}" y="{y + 4.2}" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="11.5" font-weight="700" fill="{accent if hi else ink2}">{html.escape(sym)}</text>'
             )
+        else:
+            parts.append(f'      <circle cx="{x}" cy="{y}" r="3.2" fill="{node_fill}" stroke="{graph_edge}" stroke-width="1.1"/>')
 
-    parts.append("</svg>\n")
+    # Exact gradient descent trajectory converging to w*
+    parts.append(f'      <path d="{gd_poly}" fill="none" stroke="{gold}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+    for idx_pt, (px, py) in enumerate(gd_pts[:-1]):
+        if idx_pt < 7:
+            r_dot = 3.0 if idx_pt == 0 else 2.2
+            parts.append(f'      <circle cx="{px:.1f}" cy="{py:.1f}" r="{r_dot}" fill="{gold}"/>')
+
+    # Optimum star/target marker w*
+    parts.append(f'      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="9" fill="{gold_soft}"/>')
+    parts.append(f'      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.6" fill="{gold}" stroke="{node_fill}" stroke-width="1.3"/>')
+
+    # Micro mathematical annotations (Distill.pub style)
+    parts.append(
+        f'      <text x="{cx + 12:.1f}" y="{cy + 4:.1f}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="{gold}">w*</text>'
+    )
+    parts.append(
+        f'      <text x="{gd_pts[0][0] - 12:.1f}" y="{gd_pts[0][1] - 10:.1f}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="{ink3}">w₀ − η∇L(w)</text>'
+    )
+    parts.append(
+        f'      <text x="854" y="181" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="{ink3}">Ax = λx  ·  O(V + E)</text>'
+    )
+    parts.append("    </g>")
+
+    # Left editorial typography block
+    parts += [
+        "",
+        "    <!-- Editorial Masthead Copy -->",
+        f'    <text x="34" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="{accent}">YUZE LI  ·  CS &amp; MACHINE LEARNING</text>',
+        f'    <text x="34" y="84" font-family="Georgia, \'Times New Roman\', serif" font-size="29" font-weight="700" letter-spacing="-0.4" fill="{ink}">Foundations in Code</text>',
+        f'    <text x="34" y="110" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="13.2" fill="{ink2}">First-principles study notes, interactive graphs &amp; pure-NumPy</text>',
+        f'    <text x="34" y="129" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="13.2" fill="{ink2}">implementations grounded in primary textbooks and courses.</text>',
+        f'    <line x1="34" y1="149" x2="438" y2="149" stroke="{rule_c}" stroke-width="1"/>',
+        f'    <text x="34" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="{ink3}">MIT 6.042J  ·  MIT 18.06  ·  DivCon  ·  Li Hang  ·  39 Papers</text>',
+        "  </g>",
+        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="none" stroke="{border}" stroke-width="1"/>',
+        "</svg>\n",
+    ]
     svg = "\n".join(parts)
     ET.fromstring(svg)
     return svg
-
-
-def _uniform_row(owner: str, r: dict) -> list[str]:
-    """Uniform compact horizontal media-left row — consistent proportions for any repo count."""
-    repo_url = f"https://github.com/{owner}/{r['name']}"
-    live_url = r["liveUrl"]
-    label = LIVE_LABELS.get(r["name"], r.get("liveLabel", "Live"))
-    title = r.get("displayTitle") or DISPLAY_TITLES.get(r["name"], r["shortTitle"])
-    focus = r.get("focus") or SHORT_FOCUS.get(r["name"], "")
-    metric = CARD_METRICS.get(r["name"], r.get("metric", ""))
-    preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
-    alt = html.escape(f"{title} preview")
-
-    return [
-        "  <tr>",
-        '    <td width="230" valign="middle">',
-        f'      <a href="{live_url}"><img src="{preview}" alt="{alt}" width="210" /></a>',
-        "    </td>",
-        '    <td width="640" valign="middle">',
-        f'      <strong><a href="{repo_url}">{html.escape(title)}</a></strong> &nbsp;·&nbsp; <a href="{live_url}">{html.escape(label)} ↗</a>',
-        "      <br />",
-        f'      <sub>{focus}</sub>',
-        "      <br />",
-        f'      <sub><code>{html.escape(r["name"])}</code> &nbsp;·&nbsp; <code>{html.escape(metric)}</code></sub>',
-        "    </td>",
-        "  </tr>",
-    ]
 
 
 def generate_readme(cfg: dict) -> str:
@@ -271,25 +323,58 @@ def generate_readme(cfg: dict) -> str:
     email_primary = cfg.get("email", "frederigjwilkinsegv104@gmail.com")
     email_secondary = cfg.get("emailSecondary", "2156219087@qq.com")
     repos = cfg["repositories"]
+    by_name = {r["name"]: r for r in repos}
 
     lines = [
         '<p align="center">',
         f'  <a href="{portal}">',
         "    <picture>",
-        f'      <source media="(prefers-color-scheme: dark)" srcset="{BANNER_DARK}" />',
-        f'      <img src="{BANNER_LIGHT}" alt="CS and Machine Learning Foundations" width="100%" />',
+        f'      <source media="(prefers-color-scheme: dark)" srcset="{HERO_DARK}" />',
+        f'      <img src="{HERO_LIGHT}" alt="Yuze Li — Foundations in Code" width="100%" />',
         "    </picture>",
         "  </a>",
         "</p>",
         "",
-        "<table>",
+        "| Repository | Primary Source & Scope | Live |",
+        "| :--- | :--- | :---: |",
     ]
 
     for r in repos:
-        lines.extend(_uniform_row(owner, r))
+        repo_url = f"https://github.com/{owner}/{r['name']}"
+        prov = r.get("provenance") or PROVENANCE_ROWS.get(r["name"], "")
+        label = LIVE_LABELS.get(r["name"], r.get("liveLabel", "Live")).replace(" ", "&nbsp;")
+        lines.append(
+            f"| [`{r['name']}`]({repo_url}) | {prov} | [{label}&nbsp;↗]({r['liveUrl']}) |"
+        )
+
+    # Compact 1-row 3-pillar visual strip (Mathematics · Algorithms · Machine Learning)
+    triptych_items = []
+    for slug, caption, live_lbl in TRIPTYCH_SLUGS:
+        if slug in by_name:
+            triptych_items.append((by_name[slug], caption, live_lbl))
+
+    if triptych_items:
+        lines += [
+            "",
+            "<table>",
+            "  <tr>",
+        ]
+        for r, caption, live_lbl in triptych_items:
+            preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
+            alt = html.escape(caption)
+            lines += [
+                '    <td width="33%" align="center" valign="top">',
+                f'      <a href="{r["liveUrl"]}"><img src="{preview}" alt="{alt}" width="100%" /></a>',
+                "      <br />",
+                f'      <sub><a href="{r["liveUrl"]}"><strong>{html.escape(caption)}</strong> ↗</a></sub>',
+                "    </td>",
+            ]
+        lines += [
+            "  </tr>",
+            "</table>",
+        ]
 
     lines += [
-        "</table>",
         "",
         '<p align="right">',
         f'  <sub><a href="{portal}">{portal_host}</a> &nbsp;·&nbsp; <a href="mailto:{email_primary}">Gmail</a> &nbsp;·&nbsp; <a href="mailto:{email_secondary}">QQ Mail</a></sub>',
@@ -300,7 +385,7 @@ def generate_readme(cfg: dict) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate or verify Yuze-Li2026 profile README & SVGs")
+    parser = argparse.ArgumentParser(description="Generate or verify Yuze-Li2026 profile README & hero SVGs")
     parser.add_argument("--check", action="store_true", help="Verify generated files match committed files")
     parser.add_argument("--from-portal", default="", help="Sync curriculum.json from Yuze-Li2026.github.io/data/projects.json")
     args = parser.parse_args()
@@ -317,13 +402,13 @@ def main() -> int:
             print(f"[ERROR] Missing preview image: {rel}", file=sys.stderr)
             return 1
 
-    svg_light = generate_banner_svg(cfg, dark=False)
-    svg_dark = generate_banner_svg(cfg, dark=True)
+    svg_light = generate_hero_art_svg(cfg, dark=False)
+    svg_dark = generate_hero_art_svg(cfg, dark=True)
     readme_out = generate_readme(cfg)
 
     targets = [
-        (ROOT / BANNER_LIGHT, svg_light),
-        (ROOT / BANNER_DARK, svg_dark),
+        (ROOT / HERO_LIGHT, svg_light),
+        (ROOT / HERO_DARK, svg_dark),
         (ROOT / "README.md", readme_out),
     ]
 
@@ -332,13 +417,13 @@ def main() -> int:
             if not path.exists() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != expected:
                 print(f"[ERROR] {path.relative_to(ROOT)} out of sync", file=sys.stderr)
                 return 1
-        print(f"[OK] Profile README, preview assets & light/dark banner SVGs synced ({len(cfg['repositories'])} repos)")
+        print(f"[OK] Profile README, preview assets & mathematical hero SVGs synced ({len(cfg['repositories'])} repos)")
         return 0
 
     for path, content in targets:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"[sync] Updated README.md & light/dark banner SVGs ({len(cfg['repositories'])} repos)")
+    print(f"[sync] Updated README.md & mathematical hero SVGs ({len(cfg['repositories'])} repos)")
     return 0
 
 
