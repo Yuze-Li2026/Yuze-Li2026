@@ -20,22 +20,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Cache-busted filenames to bypass GitHub Camo CDN's stale asset cache
-BANNER_LIGHT = "assets/profile-banner-light.svg"
-BANNER_DARK = "assets/profile-banner-dark.svg"
+BANNER_LIGHT = "assets/banner-light-v2.svg"
+BANNER_DARK = "assets/banner-dark-v2.svg"
 
 SHORT_FOCUS = {
-    "discrete-mathematics": "MIT 6.042J (Fall 2010) — 25 lectures, 77 exercises, cheatsheet & Python verifiers.",
-    "linear-algebra-map": "MIT 18.06 (Gilbert Strang) — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures.",
-    "algorithm-atlas": "DivCon — 12 branches, 135 DSA topics, Markdown notes & spaced repetition.",
-    "stat-learning-numpy": "Li Hang's <i>Statistical Learning Method</i> (2nd Ed.) — 19 pure-NumPy models, 59 plots & tests.",
-    "machine-learning-dojo": "15 pure-NumPy units from Linear Regression to Micro-GPT, backed by 39 primary sources and an in-browser Pyodide studio.",
+    "discrete-mathematics": "25 study lectures, 77 exercises, theorem cheatsheet & Python verifiers.",
+    "linear-algebra-map": "30 concept notes, 66-edge prerequisite DAG & 35 lecture indices.",
+    "algorithm-atlas": "12 branches and 135 DSA topics with offline Markdown notes & spaced repetition.",
+    "stat-learning-numpy": "19 classic models implemented from scratch in pure NumPy, with derivations, 59 plots & tests.",
+    "machine-learning-dojo": "15 pure-NumPy units from linear regression to Micro-GPT in a Pyodide studio.",
 }
 
 DISPLAY_TITLES = {
-    "discrete-mathematics": "MIT 6.042J · Discrete Mathematics",
-    "linear-algebra-map": "MIT 18.06 · Linear Algebra",
-    "algorithm-atlas": "DivCon · Algorithm Atlas",
-    "stat-learning-numpy": "Li Hang · Statistical Learning",
+    "discrete-mathematics": "Discrete Mathematics",
+    "linear-algebra-map": "Linear Algebra",
+    "algorithm-atlas": "Algorithm Atlas (DivCon)",
+    "stat-learning-numpy": "Statistical Learning (NumPy)",
     "machine-learning-dojo": "Machine Learning Dojo",
 }
 
@@ -56,7 +56,19 @@ CARD_METRICS = {
 }
 
 CARD_TITLES = {
-    "stat-learning-numpy": "Li Hang",
+    "discrete-mathematics": "Discrete Math",
+    "linear-algebra-map": "Linear Algebra",
+    "algorithm-atlas": "Algorithm Atlas",
+    "stat-learning-numpy": "Stat Learning",
+    "machine-learning-dojo": "ML Dojo",
+}
+
+CARD_SUBS = {
+    "discrete-mathematics": "Proofs & Graphs",
+    "linear-algebra-map": "Concept DAG",
+    "algorithm-atlas": "DSA & Notes",
+    "stat-learning-numpy": "Pure NumPy",
+    "machine-learning-dojo": "ML → Micro-GPT",
 }
 
 
@@ -82,7 +94,7 @@ def sync_from_portal(source: str, local_cfg_path: Path) -> dict:
                 "displayTitle": DISPLAY_TITLES.get(p["id"], p["titleEn"]),
                 "symbol": p["symbol"],
                 "shortTitle": CARD_TITLES.get(p["id"], p.get("shortTitle", p["titleEn"])),
-                "subTitle": p.get("subTitle", p["category"]),
+                "subTitle": CARD_SUBS.get(p["id"], p.get("subTitle", p["category"])),
                 "metric": CARD_METRICS.get(p["id"], p.get("metricShort", "")),
                 "liveUrl": p["live"],
                 "liveLabel": LIVE_LABELS.get(p["id"], p.get("liveLabelEn", "Live")),
@@ -110,7 +122,7 @@ def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
         top_glow = "#7ea8e8"
         accent = "#7ea8e8"
         glyph_bg = "rgba(126, 168, 232, 0.10)"
-        glyph_stroke = "rgba(126, 168, 232, 0.26)"
+        glyph_stroke = "rgba(126, 168, 232, 0.25)"
         ink = "#f0f3f6"
         ink2 = "#9da5b4"
         ink3 = "#737d8c"
@@ -132,11 +144,11 @@ def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
 
     width = 880
     pad_x = 2
-    gap_x = 18
-    header_h = 38
-    card_h = 132
-    gap_y = 18
-    pad_bottom = 6
+    gap_x = 16
+    header_h = 32
+    card_h = 112
+    gap_y = 14
+    pad_bottom = 4
     card_w = (width - 2 * pad_x - (cols - 1) * gap_x) / cols
     height = int(header_h + rows * card_h + (rows - 1) * gap_y + pad_bottom)
 
@@ -151,7 +163,7 @@ def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
         "    </linearGradient>",
         '    <linearGradient id="topHighlight" x1="0%" y1="0%" x2="100%" y2="0%">',
         f'      <stop offset="0%" stop-color="{top_glow}" stop-opacity="0"/>',
-        f'      <stop offset="50%" stop-color="{top_glow}" stop-opacity="0.65"/>',
+        f'      <stop offset="50%" stop-color="{top_glow}" stop-opacity="0.6"/>',
         f'      <stop offset="100%" stop-color="{top_glow}" stop-opacity="0"/>',
         "    </linearGradient>",
         '    <linearGradient id="hairline" x1="0%" y1="0%" x2="100%" y2="0%">',
@@ -160,15 +172,15 @@ def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
         f'      <stop offset="85%" stop-color="{rule_c}" stop-opacity="1"/>',
         f'      <stop offset="100%" stop-color="{rule_c}" stop-opacity="0.25"/>',
         "    </linearGradient>",
-        '    <marker id="chev" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">',
+        '    <marker id="chev" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">',
         f'      <path d="M 1 1.2 L 6.2 4 L 1 6.8" fill="none" stroke="{arrow_c}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>',
         "    </marker>",
         "  </defs>",
         "",
         "  <!-- Editorial Header -->",
-        f'  <text x="{pad_x}" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.5" fill="{ink3}">FOUNDATIONS  ·  MATHEMATICS → ALGORITHMS → MACHINE LEARNING</text>',
-        f'  <text x="{width - pad_x}" y="16" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{accent}">{html.escape(portal_host)}</text>',
-        f'  <line x1="{pad_x}" y1="26" x2="{width - pad_x}" y2="26" stroke="url(#hairline)" stroke-width="1"/>',
+        f'  <text x="{pad_x}" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="{ink3}">FOUNDATIONS  ·  MATHEMATICS → ALGORITHMS → MACHINE LEARNING</text>',
+        f'  <text x="{width - pad_x}" y="14" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="{accent}">{html.escape(portal_host)}</text>',
+        f'  <line x1="{pad_x}" y1="22" x2="{width - pad_x}" y2="22" stroke="url(#hairline)" stroke-width="1"/>',
     ]
 
     for idx, r in enumerate(repos):
@@ -178,44 +190,45 @@ def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
         y = header_h + row * (card_h + gap_y)
         num = f"{idx + 1:02d}"
         title = CARD_TITLES.get(r["name"], r["shortTitle"])
+        sub = CARD_SUBS.get(r["name"], r["subTitle"])
         metric = CARD_METRICS.get(r["name"], r.get("metric", ""))
 
         parts.append(f'  <g transform="translate({x:.1f}, {y:.1f})">')
         parts.append(
-            f'    <rect x="0.5" y="0.5" width="{card_w - 1:.1f}" height="{card_h - 1}" rx="10" fill="url(#cardBg)" stroke="{card_stroke}" stroke-width="1"/>'
+            f'    <rect x="0.5" y="0.5" width="{card_w - 1:.1f}" height="{card_h - 1}" rx="8" fill="url(#cardBg)" stroke="{card_stroke}" stroke-width="1"/>'
         )
         parts.append(
-            f'    <line x1="16" y1="1" x2="{card_w - 16:.1f}" y2="1" stroke="url(#topHighlight)" stroke-width="1.5" stroke-linecap="round"/>'
+            f'    <line x1="14" y1="1" x2="{card_w - 14:.1f}" y2="1" stroke="url(#topHighlight)" stroke-width="1.3" stroke-linecap="round"/>'
         )
         parts.append(
-            f'    <rect x="14" y="13" width="30" height="30" rx="7" fill="{glyph_bg}" stroke="{glyph_stroke}" stroke-width="1"/>'
+            f'    <rect x="12" y="11" width="24" height="24" rx="6" fill="{glyph_bg}" stroke="{glyph_stroke}" stroke-width="1"/>'
         )
         parts.append(
-            f'    <text x="29" y="34" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="17" font-weight="700" fill="{accent}">{html.escape(r["symbol"])}</text>'
+            f'    <text x="24" y="28.5" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="14.5" font-weight="700" fill="{accent}">{html.escape(r["symbol"])}</text>'
         )
         parts.append(
-            f'    <text x="{card_w - 14:.1f}" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{ink3}">{num}</text>'
+            f'    <text x="{card_w - 12:.1f}" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{ink3}">{num}</text>'
         )
         parts.append(
-            f'    <text x="14" y="68" font-family="Georgia, \'Times New Roman\', serif" font-size="15.5" font-weight="700" fill="{ink}">{html.escape(title)}</text>'
+            f'    <text x="12" y="57" font-family="Georgia, \'Times New Roman\', serif" font-size="14.5" font-weight="700" fill="{ink}">{html.escape(title)}</text>'
         )
         parts.append(
-            f'    <text x="14" y="88" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="12" fill="{ink2}">{html.escape(r["subTitle"])}</text>'
+            f'    <text x="12" y="75" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="11.5" fill="{ink2}">{html.escape(sub)}</text>'
         )
         parts.append(
-            f'    <line x1="14" y1="103" x2="{card_w - 14:.1f}" y2="103" stroke="{rule_c}" stroke-width="0.9"/>'
+            f'    <line x1="12" y1="87" x2="{card_w - 12:.1f}" y2="87" stroke="{rule_c}" stroke-width="0.9"/>'
         )
         parts.append(
-            f'    <text x="14" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{ink3}">{html.escape(metric)}</text>'
+            f'    <text x="12" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{ink3}">{html.escape(metric)}</text>'
         )
         parts.append("  </g>")
 
         if col < cols - 1 and idx < n - 1:
-            ax1 = x + card_w + 3
-            ax2 = x + card_w + gap_x - 3
+            ax1 = x + card_w + 2.5
+            ax2 = x + card_w + gap_x - 2.5
             ay = y + card_h / 2
             parts.append(
-                f'  <line x1="{ax1:.1f}" y1="{ay:.1f}" x2="{ax2:.1f}" y2="{ay:.1f}" stroke="{arrow_c}" stroke-width="1.2" marker-end="url(#chev)"/>'
+                f'  <line x1="{ax1:.1f}" y1="{ay:.1f}" x2="{ax2:.1f}" y2="{ay:.1f}" stroke="{arrow_c}" stroke-width="1.15" marker-end="url(#chev)"/>'
             )
 
     parts.append("</svg>\n")
@@ -224,53 +237,28 @@ def generate_banner_svg(cfg: dict, dark: bool = False) -> str:
     return svg
 
 
-def _card_cell(owner: str, r: dict) -> list[str]:
-    repo_url = f"https://github.com/{owner}/{r['name']}"
-    live_url = r["liveUrl"]
-    label = LIVE_LABELS.get(r["name"], r.get("liveLabel", "Live"))
-    title = r.get("displayTitle") or DISPLAY_TITLES.get(r["name"], r["shortTitle"])
-    focus = r.get("focus") or SHORT_FOCUS.get(r["name"], "")
-    preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
-    alt = html.escape(f"{title} preview")
-
-    return [
-        '    <td width="50%" valign="top">',
-        f'      <a href="{live_url}"><img src="{preview}" alt="{alt}" width="100%" /></a>',
-        '      <br /><br />',
-        f'      <strong><a href="{repo_url}">{html.escape(title)}</a></strong>',
-        '      <br />',
-        f'      <sub>{focus}</sub>',
-        '      <br /><br />',
-        f'      <sub><a href="{live_url}">{html.escape(label)} ↗</a> &nbsp;·&nbsp; <a href="{repo_url}">Repository</a></sub>',
-        "    </td>",
-    ]
-
-
-def _feature_row(owner: str, r: dict) -> list[str]:
-    """Full-width 50/50 split row for an odd trailing repository (scales automatically)."""
+def _uniform_row(owner: str, r: dict) -> list[str]:
+    """Uniform compact horizontal media-left row — consistent proportions for any repo count."""
     repo_url = f"https://github.com/{owner}/{r['name']}"
     live_url = r["liveUrl"]
     label = LIVE_LABELS.get(r["name"], r.get("liveLabel", "Live"))
     title = r.get("displayTitle") or DISPLAY_TITLES.get(r["name"], r["shortTitle"])
     focus = r.get("focus") or SHORT_FOCUS.get(r["name"], "")
     metric = CARD_METRICS.get(r["name"], r.get("metric", ""))
-    sub = r.get("subTitle", "")
     preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
     alt = html.escape(f"{title} preview")
 
     return [
         "  <tr>",
-        '    <td width="50%" valign="middle">',
-        f'      <a href="{live_url}"><img src="{preview}" alt="{alt}" width="100%" /></a>',
+        '    <td width="224" valign="middle">',
+        f'      <a href="{live_url}"><img src="{preview}" alt="{alt}" width="204" /></a>',
         "    </td>",
-        '    <td width="50%" valign="middle">',
-        f'      <code>{html.escape(sub)} · {html.escape(metric)}</code>',
-        '      <br /><br />',
-        f'      <strong><a href="{repo_url}">{html.escape(title)}</a></strong>',
-        '      <br /><br />',
+        '    <td valign="middle">',
+        f'      <strong><a href="{repo_url}">{html.escape(title)}</a></strong> &nbsp;·&nbsp; <a href="{live_url}">{html.escape(label)} ↗</a>',
+        "      <br />",
         f'      <sub>{focus}</sub>',
-        '      <br /><br />',
-        f'      <sub><a href="{live_url}">{html.escape(label)} ↗</a> &nbsp;·&nbsp; <a href="{repo_url}">Repository</a></sub>',
+        "      <br />",
+        f'      <sub><code>{html.escape(r["name"])}</code> &nbsp;·&nbsp; <code>{html.escape(metric)}</code></sub>',
         "    </td>",
         "  </tr>",
     ]
@@ -297,18 +285,8 @@ def generate_readme(cfg: dict) -> str:
         "<table>",
     ]
 
-    i = 0
-    n = len(repos)
-    while i < n:
-        if i + 1 < n:
-            lines.append("  <tr>")
-            lines.extend(_card_cell(owner, repos[i]))
-            lines.extend(_card_cell(owner, repos[i + 1]))
-            lines.append("  </tr>")
-            i += 2
-        else:
-            lines.extend(_feature_row(owner, repos[i]))
-            i += 1
+    for r in repos:
+        lines.extend(_uniform_row(owner, r))
 
     lines += [
         "</table>",
@@ -333,7 +311,6 @@ def main() -> int:
     else:
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
 
-    # Verify all referenced preview images exist
     for r in cfg["repositories"]:
         rel = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
         if not (ROOT / rel).is_file():
