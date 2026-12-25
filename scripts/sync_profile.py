@@ -361,9 +361,11 @@ def generate_readme(cfg: dict) -> str:
             preview = r.get("preview", f"assets/previews/{r['name']}.jpg").lstrip("./")
             caption = r.get("caption") or GALLERY_CAPTIONS.get(r["name"], r["name"])
             alt = html.escape(caption)
+            # Keep thumbnail scale visually balanced across 3-up (258px) and 2-up (292px) rows
+            img_w = "292" if row_size == 2 else "100%"
             lines += [
                 f'    <td width="{col_w}" align="center" valign="top">',
-                f'      <a href="{r["liveUrl"]}"><img src="{preview}" alt="{alt}" width="100%" /></a>',
+                f'      <a href="{r["liveUrl"]}"><img src="{preview}" alt="{alt}" width="{img_w}" /></a>',
                 "      <br />",
                 f'      <sub><a href="{r["liveUrl"]}"><strong>{html.escape(caption)}</strong>&nbsp;↗</a></sub>',
                 "    </td>",

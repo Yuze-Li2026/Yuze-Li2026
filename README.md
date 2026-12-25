@@ -28,7 +28,7 @@
       <sub><a href="https://yuze-li2026.github.io/linear-algebra-map/"><strong>MIT 18.06 · Linear Algebra DAG</strong>&nbsp;↗</a></sub>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/algorithm-atlas/"><img src="assets/previews/algorithm-atlas.jpg" alt="Algorithm Atlas · 12-Branch Map" width="100%" /></a>
+      <a href="https://yuze-li2026.github.io/algorithm-atlas/"><img src="assets/previews/algorithm-atlas-v2.jpg" alt="Algorithm Atlas · 12-Branch Map" width="100%" /></a>
       <br />
       <sub><a href="https://yuze-li2026.github.io/algorithm-atlas/"><strong>Algorithm Atlas · 12-Branch Map</strong>&nbsp;↗</a></sub>
     </td>
@@ -38,12 +38,12 @@
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/stat-learning-numpy/"><img src="assets/previews/stat-learning-numpy.jpg" alt="Li Hang · Statistical Learning (59 Plots)" width="100%" /></a>
+      <a href="https://yuze-li2026.github.io/stat-learning-numpy/"><img src="assets/previews/stat-learning-numpy.jpg" alt="Li Hang · Statistical Learning (59 Plots)" width="292" /></a>
       <br />
       <sub><a href="https://yuze-li2026.github.io/stat-learning-numpy/"><strong>Li Hang · Statistical Learning (59 Plots)</strong>&nbsp;↗</a></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/machine-learning-dojo/"><img src="assets/previews/machine-learning-dojo.jpg" alt="Machine Learning Dojo · Pyodide Studio" width="100%" /></a>
+      <a href="https://yuze-li2026.github.io/machine-learning-dojo/"><img src="assets/previews/machine-learning-dojo.jpg" alt="Machine Learning Dojo · Pyodide Studio" width="292" /></a>
       <br />
       <sub><a href="https://yuze-li2026.github.io/machine-learning-dojo/"><strong>Machine Learning Dojo · Pyodide Studio</strong>&nbsp;↗</a></sub>
     </td>
