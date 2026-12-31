@@ -1,28 +1,22 @@
 # Yuze Li · 李煜泽
 
-Undergraduate student in software engineering at Nanchang University (2025 cohort).  
-Interests: machine learning systems, algorithms and the mathematical foundations of computing.
+**Software Engineering · Nanchang University**  
+Undergraduate, 2025 cohort
 
-[Personal website](https://yuze-li2026.github.io/)
+I am developing foundations in mathematics, algorithms and software systems, with an interest in machine learning systems.
+
+[Personal website](https://yuze-li2026.github.io/) · [中文](https://yuze-li2026.github.io/zh.html) · [Learning path](LEARNING_PATH.md)
 
 ## Open learning resources
 
-[Structured learning path and exit gates](LEARNING_PATH.md)
+A study collection spanning mathematical foundations, algorithms, statistical learning and model implementation.
 
-These repositories are educational materials, not a portfolio of original research or independently completed projects. They are intended to support study, worked examples and reproducible practice.
+| Resource | Focus | Access |
+| --- | --- | --- |
+| [Discrete Mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) | Logic, proofs, combinatorics and graphs | [Read online](https://yuze-li2026.github.io/discrete-mathematics/) |
+| [Linear Algebra](https://github.com/Yuze-Li2026/linear-algebra-map) | Vector spaces, matrices and their dependencies | [Read online](https://yuze-li2026.github.io/linear-algebra-map/) |
+| [Algorithms](https://github.com/Yuze-Li2026/algorithm-atlas) | Data structures, algorithm design and analysis | [Read online](https://yuze-li2026.github.io/algorithm-atlas/) |
+| [Statistical Learning](https://github.com/Yuze-Li2026/stat-learning-numpy) | Mathematical models and NumPy implementations | [Read online](https://yuze-li2026.github.io/stat-learning-numpy/) |
+| [Machine Learning Dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) | Machine learning and language model implementation exercises | [Read online](https://yuze-li2026.github.io/machine-learning-dojo/) |
 
-| Resource | Focus |
-| --- | --- |
-| [Discrete Mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) · [Reader](https://yuze-li2026.github.io/discrete-mathematics/) | Logic, proofs, combinatorics and graphs |
-| [Linear Algebra](https://github.com/Yuze-Li2026/linear-algebra-map) · [Reader](https://yuze-li2026.github.io/linear-algebra-map/) | Vector spaces, matrices and their dependencies |
-| [Algorithms](https://github.com/Yuze-Li2026/algorithm-atlas) · [Reader](https://yuze-li2026.github.io/algorithm-atlas/) | Data structures, algorithm design and analysis |
-| [Statistical Learning](https://github.com/Yuze-Li2026/stat-learning-numpy) · [Reader](https://yuze-li2026.github.io/stat-learning-numpy/) | Mathematical models and NumPy implementations |
-| [Machine Learning Dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) · [Reader](https://yuze-li2026.github.io/machine-learning-dojo/) | Machine learning and language model implementation exercises |
-
-AI tools assist with the preparation, organization, code and review of these learning resources. Consult each repository for its primary references, validation status and known limitations. The presence of a topic, exercise or implementation does not establish personal mastery or original authorship.
-
-## Personal profile
-
-This profile separates open educational resources from individual work. Personal projects and research outputs will be listed only when they have verifiable results and an accurate description of the author's contribution.
-
-[中文个人主页](https://yuze-li2026.github.io/#zh)
+**Provenance.** AI-assisted educational materials, not independently completed projects or original research. See the repositories for sources, verification status and limitations.
