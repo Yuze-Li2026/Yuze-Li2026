@@ -1,38 +1,56 @@
 {
   "owner": "Yuze-Li2026",
-  "name": "Yuze Li",
-  "nameZh": "李煜泽",
   "portalUrl": "https://yuze-li2026.github.io/",
   "repositories": [
     {
       "name": "discrete-mathematics",
-      "title": "Discrete Mathematics",
-      "focus": "Logic, proofs, combinatorics and graphs",
-      "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/"
+      "area": "Discrete Math",
+      "symbol": "∀",
+      "caption": "MIT 6.042J · Discrete Math",
+      "liveUrl": "https://yuze-li2026.github.io/discrete-mathematics/",
+      "liveLabel": "Reader",
+      "preview": "assets/previews/discrete-mathematics.jpg",
+      "provenance": "**MIT 6.042J (Fall 2010)** — 25 lectures, 77 exercises, cheatsheet & Python verifiers"
     },
     {
       "name": "linear-algebra-map",
-      "title": "Linear Algebra",
-      "focus": "Vector spaces, matrices and their dependencies",
-      "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/"
+      "area": "Linear Algebra",
+      "symbol": "λ",
+      "caption": "MIT 18.06 · Linear Algebra DAG",
+      "liveUrl": "https://yuze-li2026.github.io/linear-algebra-map/",
+      "liveLabel": "Workbench",
+      "preview": "assets/previews/linear-algebra-map.jpg",
+      "provenance": "**MIT 18.06 (Gilbert Strang)** — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures"
     },
     {
       "name": "algorithm-atlas",
-      "title": "Algorithms",
-      "focus": "Data structures, algorithm design and analysis",
-      "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/"
+      "area": "Algorithms & DS",
+      "symbol": "Ω",
+      "caption": "Algorithm Atlas · 12-Branch Map",
+      "liveUrl": "https://yuze-li2026.github.io/algorithm-atlas/",
+      "liveLabel": "Web App",
+      "preview": "assets/previews/algorithm-atlas-v2.jpg",
+      "provenance": "**Algorithms & Data Structures** — 12 branches, 135 topics, offline notes & spaced repetition"
     },
     {
       "name": "stat-learning-numpy",
-      "title": "Statistical Learning",
-      "focus": "Mathematical models and NumPy implementations",
-      "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/"
+      "area": "Statistical ML",
+      "symbol": "Σ",
+      "caption": "Li Hang · Statistical Learning (59 Plots)",
+      "liveUrl": "https://yuze-li2026.github.io/stat-learning-numpy/",
+      "liveLabel": "Atlas",
+      "preview": "assets/previews/stat-learning-numpy.jpg",
+      "provenance": "**Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models, 59 plots & tests"
     },
     {
       "name": "machine-learning-dojo",
-      "title": "Machine Learning Dojo",
-      "focus": "Machine learning and language model implementation exercises",
-      "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/"
+      "area": "ML → Micro-GPT",
+      "symbol": "∂",
+      "caption": "Machine Learning Dojo · Pyodide Studio",
+      "liveUrl": "https://yuze-li2026.github.io/machine-learning-dojo/",
+      "liveLabel": "Studio",
+      "preview": "assets/previews/machine-learning-dojo.jpg",
+      "provenance": "**39 primary papers & textbooks** — 15 pure-NumPy units & in-browser Pyodide studio"
     }
   ]
 }
