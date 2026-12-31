@@ -1,55 +1,26 @@
-<p align="center">
-  <a href="https://yuze-li2026.github.io/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-art-dark-v3.svg" />
-      <img src="assets/hero-art-light-v3.svg" alt="Yuze Li — CS & AI Foundations in Code" width="100%" />
-    </picture>
-  </a>
-</p>
+# Yuze Li · 李煜泽
 
-| Repository | Primary Source & Scope | Live |
-| :--- | :--- | :---: |
-| [`discrete-mathematics`](https://github.com/Yuze-Li2026/discrete-mathematics) | **MIT 6.042J (Fall 2010)** — 25 lectures, 77 exercises, cheatsheet & Python verifiers | [Reader&nbsp;↗](https://yuze-li2026.github.io/discrete-mathematics/) |
-| [`linear-algebra-map`](https://github.com/Yuze-Li2026/linear-algebra-map) | **MIT 18.06 (Gilbert Strang)** — 30 concepts, 66-edge prerequisite DAG & 35 OCW lectures | [Workbench&nbsp;↗](https://yuze-li2026.github.io/linear-algebra-map/) |
-| [`algorithm-atlas`](https://github.com/Yuze-Li2026/algorithm-atlas) | **Algorithms & Data Structures** — 12 branches, 135 topics, offline notes & spaced repetition | [Web&nbsp;App&nbsp;↗](https://yuze-li2026.github.io/algorithm-atlas/) |
-| [`stat-learning-numpy`](https://github.com/Yuze-Li2026/stat-learning-numpy) | **Li Hang (*Statistical Learning Method*, 2nd Ed.)** — 19 pure-NumPy models, 59 plots & tests | [Atlas&nbsp;↗](https://yuze-li2026.github.io/stat-learning-numpy/) |
-| [`machine-learning-dojo`](https://github.com/Yuze-Li2026/machine-learning-dojo) | **39 primary papers & textbooks** — 15 pure-NumPy units & in-browser Pyodide studio | [Studio&nbsp;↗](https://yuze-li2026.github.io/machine-learning-dojo/) |
+Undergraduate student in software engineering at Nanchang University (2025 cohort).  
+Interests: machine learning systems, algorithms and the mathematical foundations of computing.
 
-<table>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/discrete-mathematics/"><img src="assets/previews/discrete-mathematics.jpg" alt="MIT 6.042J · Discrete Math" width="100%" /></a>
-      <br />
-      <sub><a href="https://yuze-li2026.github.io/discrete-mathematics/"><strong>MIT 6.042J · Discrete Math</strong>&nbsp;↗</a></sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/linear-algebra-map/"><img src="assets/previews/linear-algebra-map.jpg" alt="MIT 18.06 · Linear Algebra DAG" width="100%" /></a>
-      <br />
-      <sub><a href="https://yuze-li2026.github.io/linear-algebra-map/"><strong>MIT 18.06 · Linear Algebra DAG</strong>&nbsp;↗</a></sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/algorithm-atlas/"><img src="assets/previews/algorithm-atlas-v2.jpg" alt="Algorithm Atlas · 12-Branch Map" width="100%" /></a>
-      <br />
-      <sub><a href="https://yuze-li2026.github.io/algorithm-atlas/"><strong>Algorithm Atlas · 12-Branch Map</strong>&nbsp;↗</a></sub>
-    </td>
-  </tr>
-</table>
+[Personal website](https://yuze-li2026.github.io/)
 
-<table>
-  <tr>
-    <td width="430" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/stat-learning-numpy/"><img src="assets/previews/stat-learning-numpy.jpg" alt="Li Hang · Statistical Learning (59 Plots)" width="292" /></a>
-      <br />
-      <sub><a href="https://yuze-li2026.github.io/stat-learning-numpy/"><strong>Li Hang · Statistical Learning (59 Plots)</strong>&nbsp;↗</a></sub>
-    </td>
-    <td width="430" align="center" valign="top">
-      <a href="https://yuze-li2026.github.io/machine-learning-dojo/"><img src="assets/previews/machine-learning-dojo.jpg" alt="Machine Learning Dojo · Pyodide Studio" width="292" /></a>
-      <br />
-      <sub><a href="https://yuze-li2026.github.io/machine-learning-dojo/"><strong>Machine Learning Dojo · Pyodide Studio</strong>&nbsp;↗</a></sub>
-    </td>
-  </tr>
-</table>
+## Open learning resources
 
-<p align="right">
-  <sub><a href="https://yuze-li2026.github.io/">yuze-li2026.github.io&nbsp;↗</a></sub>
-</p>
+These repositories are educational materials, not a portfolio of original research or independently completed projects. They are intended to support study, worked examples and reproducible practice.
+
+| Resource | Focus |
+| --- | --- |
+| [Discrete Mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) · [Reader](https://yuze-li2026.github.io/discrete-mathematics/) | Logic, proofs, combinatorics and graphs |
+| [Linear Algebra](https://github.com/Yuze-Li2026/linear-algebra-map) · [Reader](https://yuze-li2026.github.io/linear-algebra-map/) | Vector spaces, matrices and their dependencies |
+| [Algorithms](https://github.com/Yuze-Li2026/algorithm-atlas) · [Reader](https://yuze-li2026.github.io/algorithm-atlas/) | Data structures, algorithm design and analysis |
+| [Statistical Learning](https://github.com/Yuze-Li2026/stat-learning-numpy) · [Reader](https://yuze-li2026.github.io/stat-learning-numpy/) | Mathematical models and NumPy implementations |
+| [Machine Learning Dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) · [Reader](https://yuze-li2026.github.io/machine-learning-dojo/) | Machine learning and language model implementation exercises |
+
+AI tools assist with the preparation, organization, code and review of these learning resources. Consult each repository for its primary references, validation status and known limitations. The presence of a topic, exercise or implementation does not establish personal mastery or original authorship.
+
+## Personal profile
+
+This profile separates open educational resources from individual work. Personal projects and research outputs will be listed only when they have verifiable results and an accurate description of the author's contribution.
+
+[中文个人主页](https://yuze-li2026.github.io/#zh)
