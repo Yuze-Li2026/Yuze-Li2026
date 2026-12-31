@@ -58,21 +58,51 @@ def sync_from_portal(path):
 def generate_readme(cfg):
     owner = cfg["owner"]
     portal = safe_url(cfg["portalUrl"])
+    labels = {"discrete-mathematics": "Reader", "linear-algebra-map": "Workbench", "algorithm-atlas": "Web App", "stat-learning-numpy": "Atlas", "machine-learning-dojo": "Studio"}
+    previews = {"discrete-mathematics": "discrete-mathematics.jpg", "linear-algebra-map": "linear-algebra-map.jpg", "algorithm-atlas": "algorithm-atlas-v2.jpg", "stat-learning-numpy": "stat-learning-numpy.jpg", "machine-learning-dojo": "machine-learning-dojo.jpg"}
+    scopes = {"discrete-mathematics": "MIT 6.042J (Fall 2010)", "linear-algebra-map": "MIT 18.06", "algorithm-atlas": "Algorithms & Data Structures", "stat-learning-numpy": "Statistical Learning (NumPy)", "machine-learning-dojo": "Machine Learning & LLMs"}
     lines = [
-        f"# {md_text(cfg['name'])} · {md_text(cfg['nameZh'])}", "",
-        "**Software Engineering · Nanchang University**  ",
-        "Undergraduate, 2025 cohort", "",
-        "I am developing foundations in mathematics, algorithms and software systems, with an interest in machine learning systems.", "",
-        f"[Personal website]({portal}) · [中文]({portal}zh.html) · [Learning path](LEARNING_PATH.md)", "",
-        "## Open learning resources", "",
-        "A study collection spanning mathematical foundations, algorithms, statistical learning and model implementation.", "",
-        "| Resource | Focus | Access |", "| --- | --- | --- |",
+        '<p align="center">',
+        f'  <a href="{portal}">',
+        '    <picture>',
+        '      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-art-dark-v3.svg" />',
+        '      <img src="assets/hero-art-light-v3.svg" alt="Yuze Li — CS &amp; AI Foundations in Code" width="100%" />',
+        '    </picture>',
+        '  </a>',
+        '</p>', '',
+        '<p align="center">Software Engineering · Nanchang University · 2025 cohort<br />',
+        f'<a href="{portal}">Personal website</a> · <a href="{portal}zh.html">中文</a> · <a href="LEARNING_PATH.md">Learning path</a></p>', '',
+        '| Repository | Primary Source & Scope | Live |',
+        '| :--- | :--- | :---: |',
     ]
-    for repo in cfg["repositories"]:
-        source = f"https://github.com/{owner}/{repo['name']}"
-        lines.append(f"| [{md_text(repo['title'])}]({source}) | {md_text(repo['focus'])} | [Read online]({safe_url(repo['liveUrl'])}) |")
+    repos = cfg["repositories"]
+    for repo in repos:
+        name = repo["name"]
+        source = f"https://github.com/{owner}/{name}"
+        lines.append(f"| [`{name}`]({source}) | **{scopes.get(name, md_text(repo['title']))}** — {md_text(repo['focus'])} | [{labels.get(name, 'Read')}&nbsp;↗]({safe_url(repo['liveUrl'])}) |")
+    groups = [repos[:3], repos[3:]] if len(repos) == 5 else [repos[i:i+3] for i in range(0, len(repos), 3)]
+    import html
+    for row in groups:
+        if not row:
+            continue
+        lines += ['', '<table>', '  <tr>']
+        width, image_width = ('33%', '100%') if len(row)==3 else ('430', '292')
+        for repo in row:
+            name = repo["name"]
+            caption = html.escape(scopes.get(name, repo["title"]))
+            img = previews.get(name, f"{name}.jpg")
+            url = safe_url(repo["liveUrl"])
+            lines += [
+                f'    <td width="{width}" align="center" valign="top">',
+                f'      <a href="{url}"><img src="assets/previews/{img}" alt="{caption}" width="{image_width}" /></a>',
+                '      <br />',
+                f'      <sub><a href="{url}"><strong>{caption}</strong>&nbsp;↗</a></sub>',
+                '    </td>',
+            ]
+        lines += ['  </tr>', '</table>']
     lines += [
-        "", "**Provenance.** AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.", "",
+        '', '<sub>AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.</sub>',
+        '', '<p align="right">', f'  <sub><a href="{portal}">yuze-li2026.github.io&nbsp;↗</a></sub>', '</p>', '',
     ]
     return "\n".join(lines)
 
