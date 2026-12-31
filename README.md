@@ -19,4 +19,4 @@ A study collection spanning mathematical foundations, algorithms, statistical le
 | [Statistical Learning](https://github.com/Yuze-Li2026/stat-learning-numpy) | Mathematical models and NumPy implementations | [Read online](https://yuze-li2026.github.io/stat-learning-numpy/) |
 | [Machine Learning Dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) | Machine learning and language model implementation exercises | [Read online](https://yuze-li2026.github.io/machine-learning-dojo/) |
 
-**Provenance.** AI-assisted educational materials, not independently completed projects or original research. See the repositories for sources, verification status and limitations.
+**Provenance.** AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.
