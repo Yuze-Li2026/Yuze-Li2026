@@ -72,7 +72,7 @@ def generate_readme(cfg):
         source = f"https://github.com/{owner}/{repo['name']}"
         lines.append(f"| [{md_text(repo['title'])}]({source}) | {md_text(repo['focus'])} | [Read online]({safe_url(repo['liveUrl'])}) |")
     lines += [
-        "", "**Provenance.** AI-assisted educational materials, not independently completed projects or original research. See the repositories for sources, verification status and limitations.", "",
+        "", "**Provenance.** AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.", "",
     ]
     return "\n".join(lines)
 
