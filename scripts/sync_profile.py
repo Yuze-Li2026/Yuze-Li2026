@@ -60,22 +60,19 @@ def generate_readme(cfg):
     portal = safe_url(cfg["portalUrl"])
     lines = [
         f"# {md_text(cfg['name'])} · {md_text(cfg['nameZh'])}", "",
-        "Undergraduate student in software engineering at Nanchang University (2025 cohort).  ",
-        "Interests: machine learning systems, algorithms and the mathematical foundations of computing.", "",
-        f"[Personal website]({portal})", "",
+        "**Software Engineering · Nanchang University**  ",
+        "Undergraduate, 2025 cohort", "",
+        "I am developing foundations in mathematics, algorithms and software systems, with an interest in machine learning systems.", "",
+        f"[Personal website]({portal}) · [中文]({portal}zh.html) · [Learning path](LEARNING_PATH.md)", "",
         "## Open learning resources", "",
-        "[Structured learning path and exit gates](LEARNING_PATH.md)", "",
-        "These repositories are educational materials, not a portfolio of original research or independently completed projects. They are intended to support study, worked examples and reproducible practice.", "",
-        "| Resource | Focus |", "| --- | --- |",
+        "A study collection spanning mathematical foundations, algorithms, statistical learning and model implementation.", "",
+        "| Resource | Focus | Access |", "| --- | --- | --- |",
     ]
     for repo in cfg["repositories"]:
         source = f"https://github.com/{owner}/{repo['name']}"
-        lines.append(f"| [{md_text(repo['title'])}]({source}) · [Reader]({safe_url(repo['liveUrl'])}) | {md_text(repo['focus'])} |")
+        lines.append(f"| [{md_text(repo['title'])}]({source}) | {md_text(repo['focus'])} | [Read online]({safe_url(repo['liveUrl'])}) |")
     lines += [
-        "", "AI tools assist with the preparation, organization, code and review of these learning resources. Consult each repository for its primary references, validation status and known limitations. The presence of a topic, exercise or implementation does not establish personal mastery or original authorship.",
-        "", "## Personal profile", "",
-        "This profile separates open educational resources from individual work. Personal projects and research outputs will be listed only when they have verifiable results and an accurate description of the author's contribution.",
-        "", f"[中文个人主页]({portal}#zh)", "",
+        "", "**Provenance.** AI-assisted educational materials, not independently completed projects or original research. See the repositories for sources, verification status and limitations.", "",
     ]
     return "\n".join(lines)
 
