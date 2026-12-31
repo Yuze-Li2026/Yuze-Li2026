@@ -7,6 +7,8 @@ Interests: machine learning systems, algorithms and the mathematical foundations
 
 ## Open learning resources
 
+[Structured learning path and exit gates](LEARNING_PATH.md)
+
 These repositories are educational materials, not a portfolio of original research or independently completed projects. They are intended to support study, worked examples and reproducible practice.
 
 | Resource | Focus |
